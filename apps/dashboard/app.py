@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 API = os.getenv("API_BASE", "http://127.0.0.1:8000").strip().rstrip("/")
+HEADERS = {"X-API-Key": os.getenv("API_KEY", "")} if os.getenv("API_KEY") else {}
 LABELS = {
     "next_video_request": "Next-video requests",
     "question": "Questions",
@@ -31,7 +32,7 @@ st.write(
 
 def call(method, path, **kwargs):
     try:
-        r = httpx.request(method, API + path, timeout=20, **kwargs)
+        r = httpx.request(method, API + path, timeout=20, headers=HEADERS, **kwargs)
         if r.is_error:
             detail = r.json().get("detail", "The backend could not complete this request.")
             st.error(
@@ -52,9 +53,24 @@ def call(method, path, **kwargs):
         return None
 
 
+def export_bytes(job_id: str, fmt: str) -> bytes | None:
+    cache_key = f"export-{job_id}-{fmt}"
+    if cache_key not in st.session_state:
+        try:
+            r = httpx.get(f"{API}/v1/export/{job_id}?format={fmt}", headers=HEADERS, timeout=60)
+            st.session_state[cache_key] = r.content if r.is_success else None
+        except httpx.HTTPError:
+            st.session_state[cache_key] = None
+    return st.session_state[cache_key]
+
+
 with st.sidebar:
     st.subheader("Analysis setup")
-    demo = st.toggle("Use synthetic demo comments", value=True)
+    health = call("GET", "/health") or {}
+    live = bool(health.get("live_configured"))
+    demo = st.toggle("Use synthetic demo comments", value=not live, disabled=not live)
+    if not live:
+        st.caption("No YouTube key is set on this server, so it runs on demo comments only.")
     st.caption("Demo comments are invented test fixtures, not actual YouTube audience data.")
     kind = st.selectbox("Analyse", ["Video", "Channel"])
     count = st.slider("Maximum comments", 50, 50000, 500, 50)
@@ -73,7 +89,7 @@ if submitted:
     body = {"demo": demo, "max_comments": count, "max_videos": videos}
     if url.strip():
         body["url"] = url.strip()
-    job = call("POST", "/api/analyze/" + kind.lower(), json=body)
+    job = call("POST", "/v1/analyze/" + kind.lower(), json=body)
     if job:
         st.session_state.job_id = job["id"]
 
@@ -83,7 +99,7 @@ def results():
     if "job_id" not in st.session_state:
         st.info("Start with the demo to explore the workflow without an API key.")
         return
-    job = call("GET", "/api/jobs/" + st.session_state.job_id)
+    job = call("GET", "/v1/jobs/" + st.session_state.job_id)
     if not job:
         return
     st.progress(
@@ -200,7 +216,7 @@ def results():
             "Comment page", min_value=1, max_value=max(1, (data["analysed_count"] + 99) // 100)
         )
         paged = (
-            call("GET", f"/api/jobs/{job['id']}?offset={(page - 1) * 100}&limit=100")
+            call("GET", f"/v1/jobs/{job['id']}?offset={(page - 1) * 100}&limit=100")
             if page > 1
             else job
         )
@@ -222,8 +238,21 @@ def results():
                 use_container_width=True,
                 hide_index=True,
             )
-        st.link_button("Export JSON", API + f"/api/export/{job['id']}")
-        st.link_button("Export CSV", API + f"/api/export/{job['id']}?format=csv")
+        if job["status"] == "complete":
+            # Fetched server-side: on the Space the API listens on an internal port that
+            # the visitor's browser cannot reach, so plain links would not work.
+            for fmt, mime in [("csv", "text/csv"), ("json", "application/json")]:
+                data_bytes = export_bytes(job["id"], fmt)
+                if data_bytes:
+                    st.download_button(
+                        f"Download {fmt.upper()}",
+                        data_bytes,
+                        file_name=f"tubepulse-{job['id'][:8]}.{fmt}",
+                        mime=mime,
+                        key=f"download-{fmt}",
+                    )
+        else:
+            st.caption("Downloads appear when the analysis is complete.")
     with models:
         st.info(
             "No human-labelled comparison is bundled. Train and evaluate on video-separated human labels before choosing a deployment model."
