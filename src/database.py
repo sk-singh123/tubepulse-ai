@@ -6,8 +6,10 @@ from sqlalchemy.orm import DeclarativeBase, Session, Mapped, mapped_column
 import builtins
 from sqlalchemy import event
 
+
 class Base(DeclarativeBase):
     pass
+
 
 class Record(Base):
     __tablename__ = "records"
@@ -17,13 +19,21 @@ class Record(Base):
     updated: Mapped[float] = mapped_column(Float, index=True)
     payload: Mapped[dict] = mapped_column(JSON)
 
+
 class Store:
     def __init__(self, url: str):
-        self.engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": 30} if url.startswith("sqlite") else {})
+        self.engine = create_engine(
+            url,
+            connect_args={"check_same_thread": False, "timeout": 30}
+            if url.startswith("sqlite")
+            else {},
+        )
         if url.startswith("sqlite"):
+
             @event.listens_for(self.engine, "connect")
             def setup(connection, record):
                 connection.execute("PRAGMA journal_mode=WAL")
+
         Base.metadata.create_all(self.engine)
 
     def put(self, key: str, kind: str, source: str, payload: dict) -> None:
@@ -33,7 +43,11 @@ class Store:
     def get(self, key: str, age: float | None = None):
         with Session(self.engine) as s:
             row = s.get(Record, key)
-            return row.payload if row is not None and (age is None or time.time() - row.updated <= age) else None
+            return (
+                row.payload
+                if row is not None and (age is None or time.time() - row.updated <= age)
+                else None
+            )
 
     def list(self, kind: str, source: str | None = None) -> list[dict]:
         with Session(self.engine) as s:
@@ -51,10 +65,20 @@ class Store:
     def save_comments(self, rows: builtins.list[dict]) -> None:
         with Session(self.engine) as s, s.begin():
             for row in rows:
-                s.merge(Record(key="comment:" + row["comment_id"], kind="comment", source=row["video_id"], updated=time.time(), payload=row))
+                s.merge(
+                    Record(
+                        key="comment:" + row["comment_id"],
+                        kind="comment",
+                        source=row["video_id"],
+                        updated=time.time(),
+                        payload=row,
+                    )
+                )
 
     def comments(self, video_id: str) -> builtins.list[dict]:
-        return sorted(self.list("comment", video_id), key=lambda r: r.get("published_at", ""), reverse=True)
+        return sorted(
+            self.list("comment", video_id), key=lambda r: r.get("published_at", ""), reverse=True
+        )
 
     def increment_quota(self) -> None:
         # This is a local request counter, not the Google project's authoritative quota.

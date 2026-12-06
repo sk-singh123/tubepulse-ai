@@ -18,8 +18,18 @@ if __name__ == "__main__":
         channel, ids = collector.channel(parse_source(a.channel_url, "channel"), a.max_videos)
         rows = []
         for vid in ids:
-            rows.extend(collector.comments(vid, channel["channel_id"], a.max_comments, lambda rs: print(f"Saved {len(rs)} comments"), a.incremental))
+            rows.extend(
+                collector.comments(
+                    vid,
+                    channel["channel_id"],
+                    a.max_comments,
+                    lambda rs: print(f"Saved {len(rs)} comments"),
+                    a.incremental,
+                )
+            )
         Path("data/raw").mkdir(exist_ok=True)
-        Path("data/raw/comments.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+        Path("data/raw/comments.json").write_text(
+            json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     finally:
         collector.close()

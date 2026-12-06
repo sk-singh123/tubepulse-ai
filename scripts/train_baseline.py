@@ -9,5 +9,9 @@ if __name__ == "__main__":
     p.add_argument("--output", default="models/baseline.joblib")
     p.add_argument("--holdout-channel")
     args = p.parse_args()
-    report = train_baseline(json.loads(Path(args.data).read_text(encoding="utf-8")), Path(args.output), args.holdout_channel)
+    report = train_baseline(
+        json.loads(Path(args.data).read_text(encoding="utf-8")),
+        Path(args.output),
+        args.holdout_channel,
+    )
     print(json.dumps(report, indent=2))

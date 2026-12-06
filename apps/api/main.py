@@ -14,6 +14,7 @@ from src.collection import parse_source, CollectionError
 from src.jobs import JobManager
 from src.gpu import gpu_info
 
+
 class AnalysisRequest(BaseModel):
     url: str | None = Field(default=None, max_length=500)
     video_id: str | None = Field(default=None, max_length=11)
@@ -27,10 +28,13 @@ class AnalysisRequest(BaseModel):
             raise ValueError("Enter a YouTube URL or choose demo mode.")
         return self
 
+
 def create_app(database_url: str | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
-        app.state.store = Store(database_url or setting("DATABASE_URL", "sqlite:///" + str(DATA / "tubepulse.db")))
+        app.state.store = Store(
+            database_url or setting("DATABASE_URL", "sqlite:///" + str(DATA / "tubepulse.db"))
+        )
         app.state.jobs = JobManager(app.state.store)
         yield
         app.state.jobs.close()
@@ -38,7 +42,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     app = FastAPI(title="TubePulse AI", lifespan=lifespan)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
-    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"], allow_methods=["GET", "POST", "PATCH"], allow_headers=["Content-Type"])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"],
+        allow_methods=["GET", "POST", "PATCH"],
+        allow_headers=["Content-Type"],
+    )
     limits: dict[str, deque[float]] = defaultdict(deque)
 
     @app.middleware("http")
@@ -49,13 +58,20 @@ def create_app(database_url: str | None = None) -> FastAPI:
             while q and q[0] < time.monotonic() - 60:
                 q.popleft()
             if len(q) >= 20:
-                return JSONResponse({"detail": "Please wait a minute before starting another analysis."}, status_code=429)
+                return JSONResponse(
+                    {"detail": "Please wait a minute before starting another analysis."},
+                    status_code=429,
+                )
             q.append(time.monotonic())
         return await call_next(request)
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "live_configured": bool(setting("YOUTUBE_API_KEY")), "model": app.state.jobs.model.name}
+        return {
+            "status": "ok",
+            "live_configured": bool(setting("YOUTUBE_API_KEY")),
+            "model": app.state.jobs.model.name,
+        }
 
     @app.get("/gpu")
     def gpu():
@@ -63,15 +79,26 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     def submit(body, kind):
         try:
-            source = parse_source(body.video_id or body.url, kind) if body.video_id or body.url else "demo-video" if kind == "video" else "demo-channel"
+            source = (
+                parse_source(body.video_id or body.url, kind)
+                if body.video_id or body.url
+                else "demo-video"
+                if kind == "video"
+                else "demo-channel"
+            )
             if not body.demo and not setting("YOUTUBE_API_KEY"):
-                raise CollectionError("missing_key", "Add your YouTube API key to the backend .env file, or choose demo mode.")
+                raise CollectionError(
+                    "missing_key",
+                    "Add your YouTube API key to the backend .env file, or choose demo mode.",
+                )
             job = app.state.jobs.submit(kind, source, body.demo, body.max_comments, body.max_videos)
             return {k: v for k, v in job.items() if k != "result"}
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
         except CollectionError as exc:
-            raise HTTPException(503 if exc.code == "busy" else 400, {"code": exc.code, "message": str(exc)}) from None
+            raise HTTPException(
+                503 if exc.code == "busy" else 400, {"code": exc.code, "message": str(exc)}
+            ) from None
 
     @app.post("/api/analyze/video", status_code=202)
     def video(body: AnalysisRequest):
@@ -87,7 +114,9 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not value:
             raise HTTPException(404, "That analysis was not found.")
         if value.get("result"):
-            value["result"]["comments"] = value["result"]["comments"][max(0, offset):max(0, offset) + min(500, max(1, limit))]
+            value["result"]["comments"] = value["result"]["comments"][
+                max(0, offset) : max(0, offset) + min(500, max(1, limit))
+            ]
         return value
 
     def result(kind, source, demo=False):
@@ -126,7 +155,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not matched:
             raise HTTPException(404, "That topic was not found.")
         app.state.jobs.save(value)
-        app.state.store.put("result:" + value["result_key"], "result", ("demo:" if value["demo"] else "live:") + value["source"], value["result"])
+        app.state.store.put(
+            "result:" + value["result_key"],
+            "result",
+            ("demo:" if value["demo"] else "live:") + value["source"],
+            value["result"],
+        )
         return {"name": name}
 
     @app.get("/api/export/{analysis_id}")
@@ -136,11 +170,17 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise HTTPException(404, "There are no results to export yet.")
         data = value["result"]
         if format == "json":
-            return JSONResponse(data, headers={"Content-Disposition": "attachment; filename=tubepulse.json"})
+            return JSONResponse(
+                data, headers={"Content-Disposition": "attachment; filename=tubepulse.json"}
+            )
         frame = pd.DataFrame(data["comments"])
         if format == "csv":
             # Neutralize spreadsheet formulas in untrusted comment text.
-            frame = frame.map(lambda x: "'" + x if isinstance(x, str) and x.lstrip().startswith(("=", "+", "-", "@")) else x)
+            frame = frame.map(
+                lambda x: "'" + x
+                if isinstance(x, str) and x.lstrip().startswith(("=", "+", "-", "@"))
+                else x
+            )
             content = frame.to_csv(index=False).encode("utf-8-sig")
             mime = "text/csv"
         elif format == "parquet":
@@ -149,7 +189,13 @@ def create_app(database_url: str | None = None) -> FastAPI:
             content, mime = buffer.getvalue(), "application/octet-stream"
         else:
             raise HTTPException(422, "Choose json, csv or parquet.")
-        return Response(content, media_type=mime, headers={"Content-Disposition": f"attachment; filename=tubepulse.{format}"})
+        return Response(
+            content,
+            media_type=mime,
+            headers={"Content-Disposition": f"attachment; filename=tubepulse.{format}"},
+        )
+
     return app
+
 
 app = create_app()

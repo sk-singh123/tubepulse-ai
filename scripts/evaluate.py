@@ -13,6 +13,7 @@ if __name__ == "__main__":
     rows = json.loads(Path(a.data).read_text(encoding="utf-8"))
     if a.transformer:
         from src.transformer import TransformerPredictor
+
         model = TransformerPredictor(a.model)
     else:
         model = BaselineModel(a.model)

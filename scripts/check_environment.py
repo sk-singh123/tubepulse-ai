@@ -5,7 +5,10 @@ from src.gpu import gpu_info
 
 if __name__ == "__main__":
     info = gpu_info()
-    for name, command in [("driver", ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv"]), ("wsl", ["wsl", "--list", "--quiet"])]:
+    for name, command in [
+        ("driver", ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv"]),
+        ("wsl", ["wsl", "--list", "--quiet"]),
+    ]:
         try:
             result = subprocess.run(command, capture_output=True, timeout=10)
             info[name] = result.stdout.decode(errors="replace").replace("\u0000", "").strip()
