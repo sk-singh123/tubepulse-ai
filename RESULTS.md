@@ -65,3 +65,25 @@ Checked again today by reading a copy of the original `data/tubepulse.db` (the c
 | Sentiment | neutral 811, positive 666, negative 2, mixed 1 |
 
 These labels are the rule analyser's output. Nobody has checked them by hand, so they are counts of what the rules matched, not measured accuracy. There is no real model accuracy in this project yet.
+
+## 4. SDE extras (R1)
+
+| What | Command | Result |
+|---|---|---|
+| Versioned API | `GET /openapi.json` (test `test_openapi_lists_only_the_versioned_routes`) | all public routes under `/v1`; `/api` kept for the extension but hidden from the docs |
+| Migrations | `pytest tests/test_jobs_repository.py` | run once each; a broken file leaves the db at the previous version; an old single-table db upgrades in place |
+| Migration on real data | upgrade a copy of the October db ([migration_october_db.json](docs/results/migration_october_db.json)) | 10 old job blobs moved to `jobs`; 1,549 comments, 248 cache rows, 8 results untouched; 0.03 s |
+| Idempotent submit | `test_same_request_returns_the_same_job` | same video and settings give the same job id while running and after finishing; a different cap gives a new job |
+| Pagination | `test_results_are_paginated_with_totals` | 288 comments read back in pages of 100 with no repeats; `page.total` matches |
+
+### Load test
+
+One uvicorn worker on the same 2 vCPU as Locust, demo mode, rate limits raised because every simulated user comes from 127.0.0.1. Users poll a job, read saved results, resubmit and check health, with 0.5–2 s think time like the dashboard. Command: `locust -f loadtest/locustfile.py --headless -u <N> -r 10 -t 60s`.
+
+| Users | Requests | Failures | p50 | p95 | p99 | Requests/s |
+|---|---|---|---|---|---|---|
+| 10 | 479 | 1 | 6 ms | 12 ms | 67 ms | 8.1 |
+| 50 | 2,335 | 0 | 6 ms | 17 ms | 41 ms | 39.6 |
+| 50, no think time (`NO_WAIT=1`, 45 s) | 11,716 | 0 | 170 ms | 300 ms | 400 ms | 265.9 |
+
+The one failure at 10 users was a 404 on `/v1/results/video` in the first second, before any job had finished, which is the expected answer. With think time, requests per second is set by the users, not the server; the no-wait row is where one worker saturates on this machine. CSVs: `docs/results/locust_*`.
