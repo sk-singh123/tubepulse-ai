@@ -1,0 +1,9 @@
+<View>
+  <Header value="Read the whole comment. Select all intentions that apply."/>
+  <Text name="text" value="$comment_text"/>
+  <Choices name="sentiment" toName="text" choice="single" required="true"><Choice value="positive"/><Choice value="negative"/><Choice value="neutral"/><Choice value="mixed"/></Choices>
+  <Choices name="intent_labels" toName="text" choice="multiple" required="true"><Choice value="next_video_request"/><Choice value="question"/><Choice value="problem_or_confusion"/><Choice value="suggestion"/><Choice value="praise"/><Choice value="criticism"/><Choice value="general_discussion"/><Choice value="spam"/></Choices>
+  <Labels name="requested_topic" toName="text"><Label value="Requested topic" background="#58cfae"/></Labels>
+  <Choices name="detected_language" toName="text" choice="single"><Choice value="English"/><Choice value="Hindi"/><Choice value="Hinglish"/><Choice value="Unknown"/></Choices>
+  <Choices name="annotation_status" toName="text" choice="single"><Choice value="human_reviewed"/><Choice value="unclear"/></Choices>
+</View>

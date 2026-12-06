@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TubePulse AI",
+  "version": "0.1.0",
+  "description": "Explore audience signals with your local TubePulse backend.",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "action": {"default_popup": "popup.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'self'"}
+}

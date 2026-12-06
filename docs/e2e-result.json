@@ -1,0 +1,9 @@
+{
+  "mode": "synthetic demo",
+  "job_id": "85ec8a7a1e9c40a6b8d68a0e57c3e3d3",
+  "submit_seconds": 0.015800599998328835,
+  "cached": false,
+  "analysed_comments": 24,
+  "export_csv": "passed",
+  "extension_payload_contract": "passed (video_id with demo flag for no-key verification)"
+}

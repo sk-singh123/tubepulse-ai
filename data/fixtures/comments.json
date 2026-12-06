@@ -1,0 +1,463 @@
+[
+  {
+    "comment_id": "synthetic-0",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "Great explanation, please make a video on deploying RAG on AWS.",
+    "author_hash": "synthetic-viewer-0",
+    "likes": 0,
+    "replies": 0,
+    "published_at": "2026-10-03T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "positive",
+    "intent_labels": [
+      "praise",
+      "next_video_request"
+    ],
+    "requested_topic": "deploying RAG on AWS",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-1",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "How do I deploy a RAG service on AWS?",
+    "author_hash": "synthetic-viewer-1",
+    "likes": 1,
+    "replies": 1,
+    "published_at": "2026-09-30T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "question"
+    ],
+    "requested_topic": "deploy RAG on AWS",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-2",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Please cover RAG deployment with Docker.",
+    "author_hash": "synthetic-viewer-2",
+    "likes": 2,
+    "replies": 2,
+    "published_at": "2026-09-27T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "RAG deployment with Docker",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-3",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "Bhai RAG deployment par video banao please.",
+    "author_hash": "synthetic-viewer-3",
+    "likes": 3,
+    "replies": 0,
+    "published_at": "2026-09-24T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "RAG deployment",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-4",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "RAG को AWS पर कैसे deploy करें?",
+    "author_hash": "synthetic-viewer-4",
+    "likes": 4,
+    "replies": 1,
+    "published_at": "2026-09-21T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "question"
+    ],
+    "requested_topic": "RAG AWS deployment",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-5",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Great video but the Docker command is wrong.",
+    "author_hash": "synthetic-viewer-5",
+    "likes": 5,
+    "replies": 2,
+    "published_at": "2026-09-18T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "mixed",
+    "intent_labels": [
+      "praise",
+      "criticism"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-6",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "I am stuck with a Docker permission error.",
+    "author_hash": "synthetic-viewer-6",
+    "likes": 6,
+    "replies": 0,
+    "published_at": "2026-09-15T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "problem_or_confusion"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-7",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "Please make a tutorial on Python decorators.",
+    "author_hash": "synthetic-viewer-7",
+    "likes": 0,
+    "replies": 1,
+    "published_at": "2026-09-12T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "Python decorators",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-8",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Python decorators kaise kaam karte hai?",
+    "author_hash": "synthetic-viewer-8",
+    "likes": 1,
+    "replies": 2,
+    "published_at": "2026-09-09T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "question"
+    ],
+    "requested_topic": "Python decorators",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-9",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "डेकोरेटर पर वीडियो बनाइए।",
+    "author_hash": "synthetic-viewer-9",
+    "likes": 2,
+    "replies": 0,
+    "published_at": "2026-09-06T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "डेकोरेटर",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-10",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "Thank you, this was helpful ❤️",
+    "author_hash": "synthetic-viewer-10",
+    "likes": 3,
+    "replies": 1,
+    "published_at": "2026-09-03T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "positive",
+    "intent_labels": [
+      "praise"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-11",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "बहुत अच्छा समझाया। धन्यवाद!",
+    "author_hash": "synthetic-viewer-11",
+    "likes": 4,
+    "replies": 2,
+    "published_at": "2026-08-31T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "positive",
+    "intent_labels": [
+      "praise"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-12",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "samajh nahi aaya, bhai dobara explain karo",
+    "author_hash": "synthetic-viewer-12",
+    "likes": 5,
+    "replies": 0,
+    "published_at": "2026-08-28T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "problem_or_confusion"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-13",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "The sound is terrible and the pace is too fast.",
+    "author_hash": "synthetic-viewer-13",
+    "likes": 6,
+    "replies": 1,
+    "published_at": "2026-08-25T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "negative",
+    "intent_labels": [
+      "criticism"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-14",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Consider adding captions and chapter markers.",
+    "author_hash": "synthetic-viewer-14",
+    "likes": 0,
+    "replies": 2,
+    "published_at": "2026-08-22T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "suggestion"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-15",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "This is a general note about my learning journey.",
+    "author_hash": "synthetic-viewer-15",
+    "likes": 1,
+    "replies": 0,
+    "published_at": "2026-08-19T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "general_discussion"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-16",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "Join my telegram to earn money fast",
+    "author_hash": "synthetic-viewer-16",
+    "likes": 2,
+    "replies": 1,
+    "published_at": "2026-08-16T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "spam"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-17",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Please make a course on SQL window functions.",
+    "author_hash": "synthetic-viewer-17",
+    "likes": 3,
+    "replies": 2,
+    "published_at": "2026-08-13T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "SQL window functions",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-18",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "Why is my SQL query returning duplicate rows?",
+    "author_hash": "synthetic-viewer-0",
+    "likes": 4,
+    "replies": 0,
+    "published_at": "2026-08-10T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "question",
+      "problem_or_confusion"
+    ],
+    "requested_topic": "SQL duplicate rows",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-19",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "Excellent examples, but the SQL result is wrong.",
+    "author_hash": "synthetic-viewer-1",
+    "likes": 5,
+    "replies": 1,
+    "published_at": "2026-08-07T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "mixed",
+    "intent_labels": [
+      "praise",
+      "criticism"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-20",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "👍❤️",
+    "author_hash": "synthetic-viewer-2",
+    "likes": 6,
+    "replies": 2,
+    "published_at": "2026-08-04T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "positive",
+    "intent_labels": [
+      "praise"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-21",
+    "video_id": "demo-video-0",
+    "channel_id": "demo-channel",
+    "comment_text": "12:34",
+    "author_hash": "synthetic-viewer-3",
+    "likes": 0,
+    "replies": 0,
+    "published_at": "2026-08-01T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "general_discussion"
+    ],
+    "requested_topic": null,
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-22",
+    "video_id": "demo-video-1",
+    "channel_id": "demo-channel",
+    "comment_text": "Please explain machine learning model evaluation.",
+    "author_hash": "synthetic-viewer-4",
+    "likes": 1,
+    "replies": 1,
+    "published_at": "2026-07-29T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "next_video_request"
+    ],
+    "requested_topic": "machine learning model evaluation",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  },
+  {
+    "comment_id": "synthetic-23",
+    "video_id": "demo-video-2",
+    "channel_id": "demo-channel",
+    "comment_text": "Can you cover model evaluation on imbalanced data?",
+    "author_hash": "synthetic-viewer-5",
+    "likes": 2,
+    "replies": 2,
+    "published_at": "2026-07-26T15:32:27.204056+00:00",
+    "updated_at": "2026-10-03T15:32:27.204056+00:00",
+    "provenance": "synthetic",
+    "sentiment": "neutral",
+    "intent_labels": [
+      "question",
+      "next_video_request"
+    ],
+    "requested_topic": "model evaluation on imbalanced data",
+    "annotation_status": "synthetic_fixture",
+    "annotator": "fixture author (not human research annotation)"
+  }
+]
