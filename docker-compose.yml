@@ -1,13 +1,18 @@
+# Same image as the Space. The API is also published on localhost:8000 so the
+# Chrome extension can reach it.
 services:
-  api:
+  tubepulse:
     build: .
-    ports: ["127.0.0.1:8000:8000"]
-    env_file: .env
-    volumes: ["./data:/app/data"]
-  dashboard:
-    build: .
-    command: ["streamlit", "run", "apps/dashboard/app.py", "--server.address=0.0.0.0"]
-    ports: ["127.0.0.1:8501:8501"]
+    ports:
+      - "127.0.0.1:7860:7860"
+      - "127.0.0.1:8000:8000"
     environment:
-      API_BASE: http://api:8000
-    depends_on: [api]
+      API_HOST: 0.0.0.0
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - tubepulse-data:/app/data
+
+volumes:
+  tubepulse-data:

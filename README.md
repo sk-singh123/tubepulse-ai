@@ -1,3 +1,12 @@
+---
+title: TubePulse AI
+sdk: docker
+app_port: 7860
+short_description: YouTube comments to viewer intents and next-video ideas
+pinned: false
+license: mit
+---
+
 # TubePulse AI
 
 **Restored 3 October 2026:** source and fixtures were recovered after deletion. Recreate `.venv` using the installation commands below; the previous environment and exact transitive dependency lock no longer exist. Test/benchmark reports describe the earlier build unless stated otherwise. See [recovery details](docs/RECOVERY.md).
