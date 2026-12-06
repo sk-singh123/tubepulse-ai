@@ -1,0 +1,77 @@
+{
+  "note": "First run of scripts/measure_pipeline.py on 2026-12-06 before the dedup bound check (commit a1e7e2e). Copied from that run's printed output; the JSON file was overwritten by the second run.",
+  "in_process": [
+    {
+      "set": "fixture: classroom video",
+      "input_comments": 24,
+      "after_dedup": 24,
+      "runs": 20,
+      "analyse_median_s": 0.0029,
+      "comments_per_second": 8303.8,
+      "stage_median_s": {
+        "dedup": 0.0003,
+        "rules": 0.0004,
+        "topics_and_ranking": 0.0022
+      }
+    },
+    {
+      "set": "fixture: 4 channels",
+      "input_comments": 288,
+      "after_dedup": 288,
+      "runs": 10,
+      "analyse_median_s": 0.1165,
+      "comments_per_second": 2472.8,
+      "stage_median_s": {
+        "dedup": 0.0866,
+        "rules": 0.0057,
+        "topics_and_ranking": 0.0234
+      }
+    },
+    {
+      "set": "synthetic scale 1,000",
+      "input_comments": 1000,
+      "after_dedup": 990,
+      "runs": 5,
+      "analyse_median_s": 2.3648,
+      "comments_per_second": 422.9,
+      "stage_median_s": {
+        "dedup": 2.3401,
+        "rules": 0.0286,
+        "topics_and_ranking": 0.3066
+      }
+    },
+    {
+      "set": "synthetic scale 5,000",
+      "input_comments": 5000,
+      "after_dedup": 4739,
+      "runs": 3,
+      "analyse_median_s": 53.0499,
+      "comments_per_second": 94.3,
+      "stage_median_s": {
+        "dedup": 53.5803,
+        "rules": 0.115,
+        "topics_and_ranking": 2.3154
+      }
+    }
+  ],
+  "per_job": [
+    {
+      "kind": "video",
+      "jobs": 30,
+      "comments_per_job": 24,
+      "server_p50_ms": 22.6,
+      "server_p95_ms": 26.9,
+      "client_p50_ms": 43.5,
+      "client_p95_ms": 49.9
+    },
+    {
+      "kind": "channel",
+      "jobs": 30,
+      "comments_per_job": 288,
+      "server_p50_ms": 318.1,
+      "server_p95_ms": 364.2,
+      "client_p50_ms": 359.9,
+      "client_p95_ms": 419.5
+    }
+  ]
+}

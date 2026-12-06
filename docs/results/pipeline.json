@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-06 19:09 +0530",
+  "python": "3.12.3",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpu_count": 2,
+  "model": "rules (default)",
+  "in_process": [
+    {
+      "set": "fixture: classroom video",
+      "input_comments": 24,
+      "after_dedup": 24,
+      "runs": 20,
+      "analyse_median_s": 0.0043,
+      "comments_per_second": 5545.5,
+      "stage_median_s": {
+        "dedup": 0.0003,
+        "rules": 0.0005,
+        "topics_and_ranking": 0.0034
+      }
+    },
+    {
+      "set": "fixture: 4 channels",
+      "input_comments": 288,
+      "after_dedup": 288,
+      "runs": 10,
+      "analyse_median_s": 0.0251,
+      "comments_per_second": 11490.2,
+      "stage_median_s": {
+        "dedup": 0.005,
+        "rules": 0.0038,
+        "topics_and_ranking": 0.016
+      }
+    },
+    {
+      "set": "synthetic scale 1,000",
+      "input_comments": 1000,
+      "after_dedup": 990,
+      "runs": 5,
+      "analyse_median_s": 0.4153,
+      "comments_per_second": 2407.8,
+      "stage_median_s": {
+        "dedup": 0.1288,
+        "rules": 0.0216,
+        "topics_and_ranking": 0.2402
+      }
+    },
+    {
+      "set": "synthetic scale 5,000",
+      "input_comments": 5000,
+      "after_dedup": 4739,
+      "runs": 3,
+      "analyse_median_s": 4.992,
+      "comments_per_second": 1001.6,
+      "stage_median_s": {
+        "dedup": 2.8613,
+        "rules": 0.1042,
+        "topics_and_ranking": 1.361
+      }
+    }
+  ],
+  "per_job": [
+    {
+      "kind": "video",
+      "body": {
+        "demo": true
+      },
+      "jobs": 30,
+      "comments_per_job": 24,
+      "server_p50_ms": 15.3,
+      "server_p95_ms": 20.8,
+      "client_p50_ms": 40.3,
+      "client_p95_ms": 42.8,
+      "comments_per_second_p50": 1569.4
+    },
+    {
+      "kind": "channel",
+      "body": {
+        "demo": true,
+        "max_comments": 1000
+      },
+      "jobs": 30,
+      "comments_per_job": 288,
+      "server_p50_ms": 119.5,
+      "server_p95_ms": 157.7,
+      "client_p50_ms": 161.4,
+      "client_p95_ms": 202.6,
+      "comments_per_second_p50": 2410.3
+    }
+  ]
+}

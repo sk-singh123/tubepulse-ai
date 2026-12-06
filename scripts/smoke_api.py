@@ -1,7 +1,6 @@
 """Drive a running backend through submit -> poll -> results -> CSV export.
 
-    python scripts/smoke_api.py                      # local demo-mode server
-    python scripts/smoke_api.py --base-url http://127.0.0.1:8000 --api-key KEY
+Usage: python scripts/smoke_api.py [--base-url URL] [--api-key KEY]
 """
 
 import argparse
