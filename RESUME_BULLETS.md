@@ -7,7 +7,7 @@ Every number comes from [RESULTS.md](RESULTS.md). The labels in the October data
 *Title:* TubePulse AI: FastAPI service for YouTube comment analysis, deployed as a Docker Space
 
 - Built a versioned FastAPI service (/v1) with API-key auth, per-IP rate limits, idempotent job submission and paginated results, covered by 97 pytest tests at 82% line coverage.
-- Cut comment deduplication on 5,000 comments from 53 s to 5 s by adding upper-bound checks before difflib's quadratic match, after profiling showed dedup took 99% of the run.
+- Cut comment deduplication on 5,000 comments from 53 s to 5 s by adding upper-bound checks before difflib's quadratic match, after timing each stage showed dedup took almost all of it.
 - Moved job state into SQLite with versioned SQL migrations and a one-active-job index; load-tested with Locust at p95 17 ms for 50 users on one worker.
 
 ## AI/ML

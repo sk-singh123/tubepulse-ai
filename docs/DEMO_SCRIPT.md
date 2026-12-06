@@ -4,7 +4,7 @@ What I show, in order, with what to say. Works with no keys.
 
 **0:00. The problem (30 s).** "A teaching channel gets hundreds of comments a week. In my October sample of 1,480 real comments, about 11% were questions and under 3% were requests for a next video. This tool finds those, in English, Hindi and Hinglish."
 
-**0:30. Dashboard (90 s).** Open the Space (or `docker compose up`, then http://127.0.0.1:7860). Point out the sidebar note that no YouTube key is set, so it runs on synthetic comments. Click "Explore audience signals". Show the partial result turning into a complete one, the intent chart, and the "Next-video ideas" tab with example comments under each idea. Download the CSV.
+**0:30. Dashboard (90 s).** Open the Space (or `docker compose up`, then http://127.0.0.1:7860). Point out the sidebar line saying no YouTube key is set, so it runs on synthetic comments. Click "Explore audience signals". Show the partial result turning into a complete one, the intent chart, and the "Next-video ideas" tab with example comments under each idea. Download the CSV.
 
 **2:00. The API (60 s).** Open `/docs` on port 8000 (compose only). Submit the same video twice and show it returns the same job id. Mention auth, rate limits and the versioned `/v1` routes in one sentence.
 

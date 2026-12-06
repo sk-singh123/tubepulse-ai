@@ -4,7 +4,7 @@ Short answers I'd give out loud. The numbers are in [RESULTS.md](../RESULTS.md).
 
 **One trade-off I made:** I kept a thread pool and SQLite instead of Celery, Redis and PostgreSQL. A free Hugging Face Space is one container with no extra services, and one user at a time doesn't need a broker. The cost: I must run a single uvicorn worker, and a crash loses the job's progress (but not the comments already saved).
 
-**One thing that failed and how I fixed it:** my first speed run took 53 seconds for 5,000 comments. I assumed clustering was the problem, but timing each stage showed deduplication taking 99% of the time. Comments like "please make a video on…" all share an opening, so they landed in one bucket and got compared pairwise with `SequenceMatcher.ratio()`. I added the cheaper upper-bound checks it offers, plus a length check, before the full comparison. It went down to 5 seconds, and I verified the kept comments were identical on four datasets.
+**One thing that failed and how I fixed it:** my first speed run took 53 seconds for 5,000 comments. I assumed clustering was the problem, but timing each stage showed deduplication taking almost all of the time. Comments like "please make a video on…" all share an opening, so they landed in one bucket and got compared pairwise with `SequenceMatcher.ratio()`. I added the cheaper upper-bound checks it offers, plus a length check, before the full comparison. It went down to 5 seconds, and I verified the kept comments were identical on four datasets.
 
 ## SDE
 
@@ -20,7 +20,7 @@ Short answers I'd give out loud. The numbers are in [RESULTS.md](../RESULTS.md).
 
 **How do you avoid leakage?** I split by video, not by comment, because comments under one video share vocabulary. Near-duplicates are removed before splitting, one channel is held out entirely, and the transformer trainer refuses to run if train and validation share a video.
 
-**Why might DistilBERT not win?** With 500 labels and Hinglish spelling all over the place, character n-gram TF-IDF can hold its own and is about 15× cheaper per comment on CPU in my tests. I only switch the default if DistilBERT wins on held-out videos.
+**Why might DistilBERT not win?** With 500 labels and Hinglish spelling all over the place, character n-gram TF-IDF may hold its own. It costs under 1 ms per comment on CPU in my tests; I haven't measured DistilBERT's latency yet. I only switch the default if DistilBERT wins on held-out videos.
 
 ## GenAI
 

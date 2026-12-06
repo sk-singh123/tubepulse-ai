@@ -49,6 +49,10 @@ Restoring only the code against a database that a newer version already migrated
 | Space shows "Building" or sleeps | Free hardware sleeps when idle | Open it and wait about a minute. Its disk resets, so a live analysis there is temporary; export CSVs. |
 | Job stays `interrupted` | Backend restarted mid-job | Submit the same video again; saved pages are reused. |
 | `database is locked` in logs | Two app processes on one SQLite file | Run one uvicorn worker (see ADR 0001). |
+| `scripts/check_environment.py` shows no GPU | CPU-only torch, or driver without CUDA torch | Install the CUDA wheel (`pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126`); `torch.cuda.is_available()` must be true. For a large model use `--profile low_vram`. |
+| Topics look split into many small groups | Lexical grouping is the no-download fallback | Rename topics through `PATCH /v1/topics/{job}/{topic}`, or try `TOPIC_BACKEND=semantic` after `pip install ".[deep]"` (not tested on real data). |
+| A resumed collection fails on a page token | YouTube expired the saved token | Delete that video's checkpoint (`cache:comments:<video_id>` in the records table) and rerun; automatic reset isn't implemented. |
+| Odd import or version errors | A venv reused across Windows and WSL, or packages outside the lock | Make a fresh venv and `pip install -r requirements.lock`. |
 | Summary says `source: rules` with an LLM configured | LLM failed, timed out or invented a number | Look at `fallback_reason` or `rejected_because` in the response, and at `data/llm_calls.jsonl`. |
 
 ## Routine
