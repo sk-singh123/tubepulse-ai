@@ -237,3 +237,16 @@ def test_end_to_end(tmp_path, monkeypatch):
             ).status_code
             == 202
         )
+
+
+def test_near_duplicates_are_dropped_but_different_requests_survive():
+    rows = [
+        {"comment_id": "a", "comment_text": "Please make a video on deploying RAG on AWS"},
+        {"comment_id": "b", "comment_text": "please make a video on deploying RAG on AWS!"},
+        {
+            "comment_id": "c",
+            "comment_text": "Please make a video on deploying RAG on GCP and Azure too",
+        },
+        {"comment_id": "d", "comment_text": "Please make a video on LangGraph agents"},
+    ]
+    assert [r["comment_id"] for r in deduplicate(rows)] == ["a", "c", "d"]
