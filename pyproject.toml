@@ -13,6 +13,8 @@ dependencies = ["fastapi==0.115.12", "uvicorn==0.34.2", "streamlit==1.45.1", "sc
 dev = ["pytest==8.3.5", "pytest-cov==6.1.1", "ruff==0.11.11", "mypy==1.15.0", "locust==2.37.5"]
 deep = ["torch==2.7.1", "transformers==4.52.4", "sentence-transformers==4.1.0", "bertopic==0.17.0", "datasets==3.6.0", "mlflow==2.22.0"]
 production = ["redis==6.2.0", "rq==2.3.3", "psycopg[binary]==3.2.9"]
+ml = ["mlflow-skinny==2.22.0"]
+notebook = ["matplotlib==3.11.2", "nbclient==0.11.0", "nbformat==5.11.1", "ipykernel==7.4.0"]
 
 [tool.setuptools.packages.find]
 include = ["src*", "apps*"]
