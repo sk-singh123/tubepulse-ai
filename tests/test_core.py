@@ -198,7 +198,10 @@ def test_end_to_end(tmp_path, monkeypatch):
     with TestClient(create_app("sqlite:///" + str(tmp_path / "api.db"))) as client:
         assert client.get("/health").status_code == 200
         assert (
-            client.post("/api/analyze/video", json={"video_id": "abcdefghijk"}).status_code == 400
+            client.post(
+                "/api/analyze/video", json={"video_id": "abcdefghijk", "demo": False}
+            ).status_code
+            == 400
         )
         began = time.perf_counter()
         response = client.post("/api/analyze/video", json={"video_id": "abcdefghijk", "demo": True})
