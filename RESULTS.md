@@ -8,9 +8,9 @@ Every number in this file came from a command I ran, with the date and machine n
 
 | Check | Command | Result |
 |---|---|---|
-| Tests | `pytest -q --cov=src --cov=apps` | 45 passed, 5 skipped (the 5 need `torch`, which the CPU image doesn't install). Line coverage 78% |
+| Tests | `pytest -q --cov=src --cov=apps` | 97 passed, 5 skipped (the 5 need `torch`, which the CPU image doesn't install). Line coverage 82%. (After the MUST stage alone: 45 passed, 78%.) |
 | Lint | `ruff check .` and `ruff format --check .` | clean |
-| Types | `mypy src apps/api` | no issues in 18 files |
+| Types | `mypy src apps/api` | no issues in 26 files |
 | Extension | `node --test apps/chrome-extension/*.test.js` | 2 passed |
 | End to end, demo mode | `python scripts/smoke_api.py` against the Space-style process | submit 14 ms, submit to complete 132 ms, 24 comments, 14 topics, 24 CSV rows ([e2e-result.json](docs/e2e-result.json)) |
 | Space-style start on port 7860 | `bash docker/start.sh` from a clean env built only from `requirements.lock`, then `python docker/healthcheck.py` | healthy after about 8 s; `/health` says `mode: demo`; dashboard returned 200 and completed a demo in headless Chrome with no console errors |

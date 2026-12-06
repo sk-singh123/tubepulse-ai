@@ -43,7 +43,7 @@ All from commands I ran on 6 Dec 2026 on a 2-vCPU cloud machine unless noted. Co
 | Demo channel job (288 comments), server p50 / p95 | 120 ms / 158 ms |
 | Load test, 50 users, one worker | p95 17 ms; saturates at about 266 requests/s with no think time |
 | Creator Assistant, 25 scripted tasks, no LLM | 22 succeed, 0 invalid citations, 2.6 steps on average |
-| Tests | 97 passed, 5 skipped (need torch); 78% line coverage at the last full count |
+| Tests | 97 passed, 5 skipped (need torch); 82% line coverage of `src` and `apps` |
 | Model accuracy on real labelled comments | **not measured yet**; the labelling workflow is built and waiting for reviewed labels |
 
 ## What I learned
