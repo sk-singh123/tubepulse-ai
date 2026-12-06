@@ -95,7 +95,9 @@ jinja2==3.1.6
 joblib==1.6.0
     # via scikit-learn
 jsonschema==4.26.0
-    # via altair
+    # via
+    #   tubepulse-ai (pyproject.toml)
+    #   altair
 jsonschema-specifications==2025.9.1
     # via jsonschema
 locust==2.37.5
@@ -170,6 +172,8 @@ python-socketio==5.19.0
     # via locust-cloud
 pytz==2026.6
     # via pandas
+pyyaml==6.0.2
+    # via tubepulse-ai (pyproject.toml)
 pyzmq==27.3.0
     # via locust
 referencing==0.37.0
