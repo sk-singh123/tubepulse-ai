@@ -1,9 +1,30 @@
 {
-  "mode": "synthetic demo",
-  "job_id": "85ec8a7a1e9c40a6b8d68a0e57c3e3d3",
-  "submit_seconds": 0.015800599998328835,
-  "cached": false,
+  "date": "2026-12-06 18:59 IST",
+  "base_url": "http://127.0.0.1:8000",
+  "server_mode": "demo",
+  "job_demo": true,
+  "submit_ms": 14.1,
+  "submit_to_complete_ms": 131.5,
+  "polls": 2,
   "analysed_comments": 24,
-  "export_csv": "passed",
-  "extension_payload_contract": "passed (video_id with demo flag for no-key verification)"
+  "topics": 14,
+  "csv_rows": 24,
+  "csv_columns": [
+    "comment_id",
+    "video_id",
+    "channel_id",
+    "comment_text",
+    "likes",
+    "replies",
+    "published_at",
+    "updated_at",
+    "provenance",
+    "detected_language",
+    "sentiment",
+    "intent_labels",
+    "confidence",
+    "request_probability",
+    "requested_topic"
+  ],
+  "saved_result_lookup": "passed"
 }
