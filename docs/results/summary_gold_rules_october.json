@@ -1,0 +1,11 @@
+{
+  "videos_in_sheet": 5,
+  "faithful_share": 1.0,
+  "reviewed": 0,
+  "next_video_matches_gold": 0,
+  "llm_summaries": 0,
+  "llm_tokens_in": 0,
+  "llm_tokens_out": 0,
+  "llm_cost_usd": 0,
+  "llm_latency_ms_median": null
+}

@@ -16,6 +16,7 @@ from src.collection import parse_source, CollectionError
 from src.jobs import JobManager
 from src.gpu import gpu_info
 from src.logs import configure_logging
+from src.summary import audience_summary
 from apps.api.security import SlidingWindowLimiter, client_ip, cors_origins, key_is_valid
 
 logger = logging.getLogger("tubepulse.api")
@@ -201,6 +202,15 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not results:
             raise HTTPException(404, "No saved analysis exists yet. Start an analysis first.")
         return page_of(results[0], offset, limit)
+
+    @router.get("/jobs/{job_id}/summary")
+    def summary(job_id: str = Path(pattern=JOB_ID)):
+        """Short audience summary. Uses the LLM if one is configured, else a rule template.
+        Every number in it is checked against the computed counts."""
+        value = app.state.store.jobs.get(job_id)
+        if not value or value.get("status") != "complete":
+            raise HTTPException(409, "The summary is available once the analysis is complete.")
+        return audience_summary(value["result"])
 
     @router.get("/results/video/{video_id}")
     def video_result(
