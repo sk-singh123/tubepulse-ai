@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "input": "copy of the October data/tubepulse.db (WAL checkpointed into the copy)",
+  "records_before": {
+    "cache": 248,
+    "comment": 1549,
+    "job": 10,
+    "quota": 243,
+    "result": 8
+  },
+  "records_after": {
+    "cache": 248,
+    "comment": 1549,
+    "quota": 243,
+    "result": 8
+  },
+  "jobs_by_status": {
+    "complete": 10
+  },
+  "migrations": [
+    "0001_records",
+    "0002_jobs"
+  ],
+  "seconds": 0.03,
+  "comments_still_readable": 492
+}

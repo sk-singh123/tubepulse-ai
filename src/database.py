@@ -5,6 +5,8 @@ from sqlalchemy import create_engine, String, Float, JSON, select, delete
 from sqlalchemy.orm import DeclarativeBase, Session, Mapped, mapped_column
 import builtins
 from sqlalchemy import event
+from src.migrations import migrate
+from src.repository import JobRepository
 
 
 class Base(DeclarativeBase):
@@ -34,7 +36,15 @@ class Store:
             def setup(connection, record):
                 connection.execute("PRAGMA journal_mode=WAL")
 
-        Base.metadata.create_all(self.engine)
+            raw = self.engine.raw_connection()
+            try:
+                migrate(raw.driver_connection)  # type: ignore[arg-type]
+            finally:
+                raw.close()
+        else:
+            # Only SQLite has versioned migrations; other URLs are untested.
+            Base.metadata.create_all(self.engine)
+        self.jobs = JobRepository(self.engine)
 
     def put(self, key: str, kind: str, source: str, payload: dict) -> None:
         with Session(self.engine) as s, s.begin():
@@ -88,4 +98,4 @@ class Store:
     def purge(self, days: int = 30) -> int:
         with Session(self.engine) as s, s.begin():
             result = s.execute(delete(Record).where(Record.updated < time.time() - days * 86400))
-            return result.rowcount
+        return result.rowcount + self.jobs.delete_finished_before(time.time() - days * 86400)

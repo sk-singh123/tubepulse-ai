@@ -10,6 +10,7 @@ import logging
 from src.config import setting
 from src.collection import YouTubeCollector, CollectionError
 from src.demo import demo_rows
+from src.repository import DuplicateActiveJob
 from src.preprocessing import deduplicate
 from src.inference import get_model
 from src.topics import group_topics
@@ -47,16 +48,11 @@ class JobManager:
         self.store = store
         self.pool = ThreadPoolExecutor(max_workers=int(setting("MAX_WORKERS", "2")))
         self.lock = threading.Lock()
-        self.active: dict[str, str] = {}
         self.model = get_model()
         self.model.predict(["Model warm-up"])
-        for job in store.list("job"):
-            if job["status"] in {"queued", "running"}:
-                job.update(
-                    status="interrupted",
-                    error="The backend restarted. Submit the same URL to resume saved collection.",
-                )
-                store.put("job:" + job["id"], "job", job["source"], job)
+        store.jobs.interrupt_unfinished(
+            "The backend restarted. Submit the same URL to resume saved collection."
+        )
 
     def submit(self, kind: str, source: str, demo: bool, limit: int, max_videos: int) -> dict:
         key = hashlib.sha256(
@@ -74,31 +70,36 @@ class JobManager:
             ).encode()
         ).hexdigest()
         with self.lock:
-            if key in self.active:
-                return self.store.get("job:" + self.active[key])
-            cached = self.store.get("result:" + key, float(setting("CACHE_SECONDS", "900")))
-            if not cached and len(self.active) >= 8:
+            # Idempotent: the same request joins the job already running, or gets back the
+            # job that finished within CACHE_SECONDS, with the same id.
+            existing = self.store.jobs.find_reusable(key, float(setting("CACHE_SECONDS", "900")))
+            if existing:
+                if existing["status"] == "complete":
+                    existing["cached"] = True
+                return existing
+            if self.store.jobs.count_active() >= 8:
                 raise CollectionError(
                     "busy", "The analysis queue is full. Please try again shortly."
                 )
-            jid = uuid.uuid4().hex
             job = {
-                "id": jid,
+                "id": uuid.uuid4().hex,
                 "source": source,
                 "kind": kind,
                 "demo": demo,
-                "status": "complete" if cached else "queued",
-                "progress": 100 if cached else 0,
+                "status": "queued",
+                "progress": 0,
                 "created_at": time.time(),
-                "cached": bool(cached),
+                "cached": False,
                 "result_key": key,
-                "result": cached,
+                "result": None,
                 "error": None,
             }
-            self.store.put("job:" + jid, "job", source, job)
-            if not cached:
-                self.active[key] = jid
-                self.pool.submit(self.run, job, limit, max_videos)
+            try:
+                self.store.jobs.create(job)
+            except DuplicateActiveJob:
+                # Another process won the race; the unique index kept a single active job.
+                return self.store.jobs.find_reusable(key, 0) or job
+            self.pool.submit(self.run, job, limit, max_videos)
             return job.copy()
 
     def run(self, job: dict, limit: int, max_videos: int) -> None:
@@ -197,8 +198,6 @@ class JobManager:
             if collector:
                 collector.close()
             self.save(job)
-            with self.lock:
-                self.active.pop(job["result_key"], None)
 
     def publish(self, job: dict, rows: list[dict], metadata: dict, progress: int) -> None:
         # First sample is immediate; subsequent snapshots bounded to avoid quadratic inference.
@@ -212,7 +211,7 @@ class JobManager:
         self.save(job)
 
     def save(self, job: dict) -> None:
-        self.store.put("job:" + job["id"], "job", job["source"], job)
+        self.store.jobs.save(job)
         logger.info(
             json.dumps(
                 {

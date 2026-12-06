@@ -180,7 +180,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         limit: int = Query(100, ge=1, le=500),
     ):
         """Job status plus a page of analysed comments (offset/limit)."""
-        value = app.state.store.get("job:" + job_id)
+        value = app.state.store.jobs.get(job_id)
         if not value:
             raise HTTPException(404, "That analysis was not found.")
         if value.get("result"):
@@ -216,7 +216,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         name = body.name.strip()
         if not name:
             raise HTTPException(422, "Choose a topic name between 1 and 140 characters.")
-        value = app.state.store.get("job:" + job_id)
+        value = app.state.store.jobs.get(job_id)
         if not value or value["status"] != "complete":
             raise HTTPException(409, "Wait for a completed analysis before renaming topics.")
         matched = False
@@ -241,7 +241,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         format: Literal["json", "csv", "parquet"] = "json",
     ):
         """Download every analysed comment of a finished job."""
-        value = app.state.store.get("job:" + analysis_id)
+        value = app.state.store.jobs.get(analysis_id)
         if not value or not value.get("result"):
             raise HTTPException(404, "There are no results to export yet.")
         data = value["result"]

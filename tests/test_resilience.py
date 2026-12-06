@@ -67,7 +67,7 @@ def test_duplicate_active_and_partial(tmp_path, monkeypatch):
     assert second["result"]["partial"]
     release.set()
     manager.close()
-    assert manager.store.get("job:" + first["id"])["status"] == "complete"
+    assert manager.store.jobs.get(first["id"])["status"] == "complete"
     manager.store.engine.dispose()
 
 
