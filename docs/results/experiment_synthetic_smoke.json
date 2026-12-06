@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-06 19:29 +0530",
+  "data": "data/fixtures/training.json",
+  "synthetic": true,
+  "dataset_sha256": "03517a0e8bee9bfe9a610af63896b656d199cd70389a253be7347a8bbe330367",
+  "heldout_channel": "train-channel-3",
+  "split_sizes": {
+    "train": 153,
+    "train_videos": 17,
+    "heldout_videos": 63,
+    "heldout_video_count": 7,
+    "heldout_channel": 72
+  },
+  "languages_in_heldout_videos": {
+    "English": 63
+  },
+  "models": {
+    "rules (current default)": {
+      "heldout_videos": {
+        "comments": 63,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 63,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "unseen_channel": {
+        "comments": 72,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 72,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "error_summary_heldout_videos": {
+        "comments_with_any_error": 0,
+        "share_with_any_error": 0.0,
+        "top_sentiment_confusions": [],
+        "intents_missed": [],
+        "intents_added_wrongly": [],
+        "errors_by_language": {}
+      },
+      "cpu_latency": {
+        "single_ms": 0.013,
+        "batch_ms": 0.0128
+      },
+      "mlflow_run_id": "a85b88d3daf94a389556de8cf879b810"
+    },
+    "tfidf + logistic regression": {
+      "heldout_videos": {
+        "comments": 63,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 63,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "unseen_channel": {
+        "comments": 72,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 72,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "error_summary_heldout_videos": {
+        "comments_with_any_error": 0,
+        "share_with_any_error": 0.0,
+        "top_sentiment_confusions": [],
+        "intents_missed": [],
+        "intents_added_wrongly": [],
+        "errors_by_language": {}
+      },
+      "cpu_latency": {
+        "single_ms": 0.957,
+        "batch_ms": 0.0627
+      },
+      "artifact": "models/regression-03517a0e.joblib",
+      "mlflow_run_id": "857f641d20cd422093a17b307fc509c4"
+    },
+    "tfidf + linear svm": {
+      "heldout_videos": {
+        "comments": 63,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 63,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "unseen_channel": {
+        "comments": 72,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 72,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "error_summary_heldout_videos": {
+        "comments_with_any_error": 0,
+        "share_with_any_error": 0.0,
+        "top_sentiment_confusions": [],
+        "intents_missed": [],
+        "intents_added_wrongly": [],
+        "errors_by_language": {}
+      },
+      "cpu_latency": {
+        "single_ms": 0.903,
+        "batch_ms": 0.0587
+      },
+      "artifact": "models/svm-03517a0e.joblib",
+      "mlflow_run_id": "2b4aec8c0d914199bfaff061dd58bbd9"
+    },
+    "tfidf + naive bayes": {
+      "heldout_videos": {
+        "comments": 63,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 63,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "unseen_channel": {
+        "comments": 72,
+        "sentiment_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "intent_macro_f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sentiment_confusion": {
+          "labels": [
+            "positive",
+            "negative",
+            "neutral",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "by_language": {
+          "English": {
+            "comments": 72,
+            "sentiment_macro_f1": 1.0,
+            "intent_macro_f1": 1.0
+          }
+        }
+      },
+      "error_summary_heldout_videos": {
+        "comments_with_any_error": 0,
+        "share_with_any_error": 0.0,
+        "top_sentiment_confusions": [],
+        "intents_missed": [],
+        "intents_added_wrongly": [],
+        "errors_by_language": {}
+      },
+      "cpu_latency": {
+        "single_ms": 1.566,
+        "batch_ms": 0.0711
+      },
+      "artifact": "models/bayes-03517a0e.joblib",
+      "mlflow_run_id": "223435c7df574709a4f3d2cba0b533d2"
+    }
+  },
+  "best_on_heldout_videos": "rules (current default)",
+  "make_transformer_default": false
+}

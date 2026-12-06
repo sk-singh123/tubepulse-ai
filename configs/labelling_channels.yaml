@@ -1,0 +1,19 @@
+# Educational channels for the ~500-comment labelling set. Handles are what I
+# expect them to be; the collector stops with "channel could not be found" if
+# one is wrong, so fix it here rather than in code.
+# heldout: true marks the one channel kept out of training to test on an unseen channel.
+videos_per_channel: 3
+comments_per_video: 40
+sample_per_channel: 50
+seed: 42
+channels:
+  - {handle: "@campusx-official", language: Hinglish}
+  - {handle: "@krishnaik06", language: English}
+  - {handle: "@CodeWithHarry", language: Hindi}
+  - {handle: "@freecodecamp", language: English}
+  - {handle: "@ApnaCollegeOfficial", language: Hindi}
+  - {handle: "@codebasics", language: English}
+  - {handle: "@statquest", language: English}
+  - {handle: "@TechWithTim", language: English}
+  - {handle: "@3blue1brown", language: English}
+  - {handle: "@GateSmashers", language: Hindi, heldout: true}
