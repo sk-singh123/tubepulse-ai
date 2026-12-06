@@ -44,6 +44,15 @@ class TopicRename(BaseModel):
     name: str = Field(min_length=1, max_length=140)
 
 
+def page_of(result: dict, offset: int, limit: int) -> dict:
+    comments = result.get("comments", [])
+    return {
+        **result,
+        "comments": comments[offset : offset + limit],
+        "page": {"offset": offset, "limit": limit, "total": len(comments)},
+    }
+
+
 def demo_by_default(body: AnalysisRequest) -> bool:
     return body.demo if body.demo is not None else not setting("YOUTUBE_API_KEY")
 
@@ -184,28 +193,37 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not value:
             raise HTTPException(404, "That analysis was not found.")
         if value.get("result"):
-            value["result"]["comments"] = value["result"]["comments"][offset : offset + limit]
+            value["result"] = page_of(value["result"], offset, limit)
         return value
 
-    def result(source, demo=False):
+    def result(source, demo, offset, limit):
         results = app.state.store.list("result", ("demo:" if demo else "live:") + source)
         if not results:
             raise HTTPException(404, "No saved analysis exists yet. Start an analysis first.")
-        value = results[0]
-        value["comments"] = value["comments"][:100]
-        return value
+        return page_of(results[0], offset, limit)
 
     @router.get("/results/video/{video_id}")
-    def video_result(video_id: str = Path(pattern=VIDEO_ID), demo: bool = False):
-        return result(video_id, demo)
+    def video_result(
+        video_id: str = Path(pattern=VIDEO_ID),
+        demo: bool = False,
+        offset: int = Query(0, ge=0),
+        limit: int = Query(100, ge=1, le=500),
+    ):
+        """Latest saved analysis for a video, with one page of comments."""
+        return result(video_id, demo, offset, limit)
 
     @router.get("/results/channel/{channel_id}")
-    def channel_result(channel_id: str = Path(pattern=CHANNEL_ID), demo: bool = False):
-        return result(channel_id, demo)
+    def channel_result(
+        channel_id: str = Path(pattern=CHANNEL_ID),
+        demo: bool = False,
+        offset: int = Query(0, ge=0),
+        limit: int = Query(100, ge=1, le=500),
+    ):
+        return result(channel_id, demo, offset, limit)
 
     @router.get("/recommendations/{channel_id}")
     def recommendations(channel_id: str = Path(pattern=CHANNEL_ID), demo: bool = False):
-        return result(channel_id, demo)["recommendations"]
+        return result(channel_id, demo, 0, 1)["recommendations"]
 
     @router.patch("/topics/{job_id}/{topic_id}")
     def rename(

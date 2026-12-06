@@ -112,6 +112,27 @@ def test_same_request_returns_the_same_job(tmp_path, monkeypatch):
         assert other["id"] != first["id"]
 
 
+def test_results_are_paginated_with_totals(tmp_path, monkeypatch):
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    with TestClient(create_app(f"sqlite:///{tmp_path / 'page.db'}")) as client:
+        started = client.post("/v1/analyze/channel", json={"max_comments": 1000}).json()
+        done = wait(client, started["id"])
+        total = done["result"]["page"]["total"]
+        assert total == done["result"]["analysed_count"] > 200
+        seen = []
+        for offset in range(0, total, 100):
+            page = client.get(
+                "/v1/results/channel/demo-channel",
+                params={"demo": "true", "offset": offset, "limit": 100},
+            ).json()
+            seen += [c["comment_id"] for c in page["comments"]]
+        assert len(seen) == len(set(seen)) == total
+        past_end = client.get(
+            "/v1/results/channel/demo-channel", params={"demo": "true", "offset": total}
+        ).json()
+        assert past_end["comments"] == [] and past_end["page"]["total"] == total
+
+
 def test_openapi_lists_only_the_versioned_routes(tmp_path):
     with TestClient(create_app(f"sqlite:///{tmp_path / 'docs.db'}")) as client:
         paths = client.get("/openapi.json").json()["paths"]
