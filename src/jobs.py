@@ -7,8 +7,9 @@ import threading
 import time
 import uuid
 import logging
-from src.config import ROOT, setting
+from src.config import setting
 from src.collection import YouTubeCollector, CollectionError
+from src.demo import demo_rows
 from src.preprocessing import deduplicate
 from src.inference import get_model
 from src.topics import group_topics
@@ -109,11 +110,9 @@ class JobManager:
             job.update(status="running", progress=1)
             self.save(job)
             if job["demo"]:
-                fixture = json.loads(
-                    (ROOT / "data/fixtures/comments.json").read_text(encoding="utf-8")
-                )[:limit]
-                metadata = {"title": "Synthetic classroom demo", "channel_id": "demo-channel"}
-                for n in range(8, len(fixture) + 8, 8):
+                metadata, fixture = demo_rows(job["kind"], limit)
+                step = max(8, len(fixture) // 10)
+                for n in range(step, len(fixture) + step, step):
                     all_rows = fixture[:n]
                     self.publish(
                         job,
