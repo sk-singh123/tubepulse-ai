@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-06",
+  "input": "data/raw/real_oct2026_rule_outputs.json",
+  "labels": "rule analyser output, not human-reviewed",
+  "comments": 1480,
+  "overall_shares": {
+    "questions": {
+      "k": 169,
+      "n": 1480,
+      "share": 0.1142,
+      "ci95": [
+        0.099,
+        0.1314
+      ]
+    },
+    "next_video_requests": {
+      "k": 40,
+      "n": 1480,
+      "share": 0.027,
+      "ci95": [
+        0.0199,
+        0.0366
+      ]
+    },
+    "hinglish": {
+      "k": 117,
+      "n": 1480,
+      "share": 0.0791,
+      "ci95": [
+        0.0664,
+        0.0939
+      ]
+    }
+  },
+  "per_video_shares": {
+    "Trailer 2 : Ramayana: Rise of a Legend |": {
+      "questions": {
+        "k": 47,
+        "n": 476,
+        "share": 0.0987,
+        "ci95": [
+          0.0751,
+          0.1288
+        ]
+      },
+      "next_video_requests": {
+        "k": 8,
+        "n": 476,
+        "share": 0.0168,
+        "ci95": [
+          0.0085,
+          0.0328
+        ]
+      },
+      "hinglish": {
+        "k": 71,
+        "n": 476,
+        "share": 0.1492,
+        "ci95": [
+          0.12,
+          0.184
+        ]
+      }
+    },
+    "Tableau LOD (Level of Detail) Expression": {
+      "questions": {
+        "k": 71,
+        "n": 487,
+        "share": 0.1458,
+        "ci95": [
+          0.1172,
+          0.1799
+        ]
+      },
+      "next_video_requests": {
+        "k": 24,
+        "n": 487,
+        "share": 0.0493,
+        "ci95": [
+          0.0333,
+          0.0723
+        ]
+      },
+      "hinglish": {
+        "k": 0,
+        "n": 487,
+        "share": 0.0,
+        "ci95": [
+          0.0,
+          0.0078
+        ]
+      }
+    },
+    "'Khuda Bhi' FULL VIDEO Song | Sunny Leon": {
+      "questions": {
+        "k": 33,
+        "n": 461,
+        "share": 0.0716,
+        "ci95": [
+          0.0514,
+          0.0988
+        ]
+      },
+      "next_video_requests": {
+        "k": 3,
+        "n": 461,
+        "share": 0.0065,
+        "ci95": [
+          0.0022,
+          0.019
+        ]
+      },
+      "hinglish": {
+        "k": 44,
+        "n": 461,
+        "share": 0.0954,
+        "ci95": [
+          0.0719,
+          0.1257
+        ]
+      }
+    },
+    "Complete End To End AI Forward Deployed ": {
+      "questions": {
+        "k": 18,
+        "n": 55,
+        "share": 0.3273,
+        "ci95": [
+          0.2181,
+          0.459
+        ]
+      },
+      "next_video_requests": {
+        "k": 5,
+        "n": 55,
+        "share": 0.0909,
+        "ci95": [
+          0.0395,
+          0.1958
+        ]
+      },
+      "hinglish": {
+        "k": 2,
+        "n": 55,
+        "share": 0.0364,
+        "ci95": [
+          0.01,
+          0.1232
+        ]
+      }
+    }
+  },
+  "chi_square_across_videos": {
+    "questions": {
+      "groups": [
+        "'Khuda Bhi' FULL VIDEO Song | Sunny Leon",
+        "Complete End To End AI Forward Deployed ",
+        "Tableau LOD (Level of Detail) Expression",
+        "Trailer 2 : Ramayana: Rise of a Legend |"
+      ],
+      "table_yes_no": [
+        [
+          33,
+          428
+        ],
+        [
+          18,
+          37
+        ],
+        [
+          71,
+          416
+        ],
+        [
+          47,
+          429
+        ]
+      ],
+      "chi2": 38.87,
+      "dof": 3,
+      "p_value": 1.849171774749386e-08,
+      "cramers_v": 0.162,
+      "min_expected_count": 6.28,
+      "p_holm": 3.698343549498772e-08
+    },
+    "next_video_requests": {
+      "groups": [
+        "'Khuda Bhi' FULL VIDEO Song | Sunny Leon",
+        "Complete End To End AI Forward Deployed ",
+        "Tableau LOD (Level of Detail) Expression",
+        "Trailer 2 : Ramayana: Rise of a Legend |"
+      ],
+      "table_yes_no": [
+        [
+          3,
+          458
+        ],
+        [
+          5,
+          50
+        ],
+        [
+          24,
+          463
+        ],
+        [
+          8,
+          468
+        ]
+      ],
+      "chi2": 26.962,
+      "dof": 3,
+      "p_value": 5.997727108852969e-06,
+      "cramers_v": 0.135,
+      "min_expected_count": 1.49,
+      "p_holm": 5.997727108852969e-06
+    },
+    "hinglish": {
+      "groups": [
+        "'Khuda Bhi' FULL VIDEO Song | Sunny Leon",
+        "Complete End To End AI Forward Deployed ",
+        "Tableau LOD (Level of Detail) Expression",
+        "Trailer 2 : Ramayana: Rise of a Legend |"
+      ],
+      "table_yes_no": [
+        [
+          44,
+          417
+        ],
+        [
+          2,
+          53
+        ],
+        [
+          0,
+          487
+        ],
+        [
+          71,
+          405
+        ]
+      ],
+      "chi2": 76.968,
+      "dof": 3,
+      "p_value": 1.3719219928717194e-16,
+      "cramers_v": 0.228,
+      "min_expected_count": 4.35,
+      "p_holm": 4.115765978615158e-16
+    }
+  },
+  "topic_stability_video": "Tableau LOD (Level of Detail) Expression",
+  "topic_stability": {
+    "top_k": 10,
+    "bootstrap_runs": 200,
+    "mean_overlap_with_original_top_k": 0.19,
+    "overlap_ci95": [
+      0.0,
+      0.4
+    ],
+    "stays_in_top_k": [
+      {
+        "topic": "include LOD again its reallly confusing please thank",
+        "share_of_runs": 0.19
+      },
+      {
+        "topic": "keep making more videos",
+        "share_of_runs": 0.225
+      },
+      {
+        "topic": "Can I find this dataset somewhere?",
+        "share_of_runs": 0.185
+      },
+      {
+        "topic": "Hello Peter, I have a video on Table Calculations (which is what window functions are in T",
+        "share_of_runs": 0.205
+      },
+      {
+        "topic": "I truly appreciate your comment and feedback, RV, thank you :) .. Thank you as well for th",
+        "share_of_runs": 0.245
+      },
+      {
+        "topic": "What a great lesson, thank you so much!",
+        "share_of_runs": 0.085
+      },
+      {
+        "topic": "Hello Hian - there are a few ways to do this. Where do you want this company name to be di",
+        "share_of_runs": 0.115
+      },
+      {
+        "topic": "When and why do we use fixed,include & exclude LOD? What are some of the business scenario",
+        "share_of_runs": 0.065
+      },
+      {
+        "topic": "Time intelligence in Tableau",
+        "share_of_runs": 0.31
+      },
+      {
+        "topic": "and Table calculation tutorial in past 1 hour. both are great. Just a clarification, do we need to have separate sheets to have the multiple",
+        "share_of_runs": 0.275
+      }
+    ],
+    "seconds": 7.5
+  },
+  "trend_requests": {
+    "Trailer 2 : Ramayana: Rise of a Legend |": {
+      "weeks_used": 1,
+      "tau": null,
+      "p_value": null,
+      "note": "fewer than 4 usable weeks"
+    },
+    "Tableau LOD (Level of Detail) Expression": {
+      "weeks_used": 34,
+      "first_week": 202048,
+      "last_week": 202344,
+      "comments_in_used_weeks": 262,
+      "tau": -0.371,
+      "p_value": 0.007614179470637967
+    },
+    "'Khuda Bhi' FULL VIDEO Song | Sunny Leon": {
+      "weeks_used": 15,
+      "first_week": 202628,
+      "last_week": 202642,
+      "comments_in_used_weeks": 461,
+      "tau": -0.094,
+      "p_value": 0.6722360946232524
+    },
+    "Complete End To End AI Forward Deployed ": {
+      "weeks_used": 3,
+      "tau": null,
+      "p_value": null,
+      "note": "fewer than 4 usable weeks"
+    }
+  },
+  "trend_positive": {
+    "Trailer 2 : Ramayana: Rise of a Legend |": {
+      "weeks_used": 1,
+      "tau": null,
+      "p_value": null,
+      "note": "fewer than 4 usable weeks"
+    },
+    "Tableau LOD (Level of Detail) Expression": {
+      "weeks_used": 34,
+      "first_week": 202048,
+      "last_week": 202344,
+      "comments_in_used_weeks": 262,
+      "tau": 0.065,
+      "p_value": 0.5998247605622489
+    },
+    "'Khuda Bhi' FULL VIDEO Song | Sunny Leon": {
+      "weeks_used": 15,
+      "first_week": 202628,
+      "last_week": 202642,
+      "comments_in_used_weeks": 461,
+      "tau": 0.238,
+      "p_value": 0.23945881568583288
+    },
+    "Complete End To End AI Forward Deployed ": {
+      "weeks_used": 3,
+      "tau": null,
+      "p_value": null,
+      "note": "fewer than 4 usable weeks"
+    }
+  }
+}
