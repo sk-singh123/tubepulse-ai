@@ -87,3 +87,36 @@ One uvicorn worker on the same 2 vCPU as Locust, demo mode, rate limits raised b
 | 50, no think time (`NO_WAIT=1`, 45 s) | 11,716 | 0 | 170 ms | 300 ms | 400 ms | 265.9 |
 
 The one failure at 10 users was a 404 on `/v1/results/video` in the first second, before any job had finished, which is the expected answer. With think time, requests per second is set by the users, not the server; the no-wait row is where one worker saturates on this machine. CSVs: `docs/results/locust_*`.
+
+## 5. Model comparison workflow (R2)
+
+**There is no real model score yet.** The labelling sheet, LLM pre-labelling, the import that refuses unreviewed rows, and the comparison script are built and tested. The real run is waiting on a YouTube key (to collect ~500 comments from the 10 channels in `configs/labelling_channels.yaml`) and then on my review of every row.
+
+| What | Command | Result |
+|---|---|---|
+| Pipeline smoke test on synthetic fixtures | `python scripts/run_experiment.py --data data/fixtures/training.json --allow-synthetic --tag synthetic_smoke` | 153 train comments (17 videos), 63 on 7 held-out videos, 72 on the unseen channel. **Every model, including the rules, scores macro-F1 1.000.** The fixtures were written from the same phrase templates the rules match, so they can't rank models. This is why the real labelled set matters. |
+| CPU latency per comment (from the same run) | measured inside `run_experiment.py` | rules 0.013 ms one at a time; TF-IDF + logistic regression 0.957 ms one at a time, 0.063 ms in a batch |
+| DistilBERT | `scripts/train_transformer.py` | **not run.** This workspace blocks the PyTorch wheel index and the Hugging Face Hub. It needs to run on my laptop's RTX 4060 after the labels are reviewed |
+| MLflow | `mlruns/` (local file store, git-ignored) | one run per model per experiment, with params, metrics and the JSON report |
+
+## 6. Audience summary (R3)
+
+| What | Command | Result |
+|---|---|---|
+| Faithfulness checker | `pytest tests/test_summary.py` | catches invented numbers ("73%", "14 days"), a number pushed in by a prompt-injection comment ("99.5%"), and citations of comment ids that weren't provided; schema failures fall back to rules |
+| Rule summaries on real October results | `python scripts/summary_gold.py build --db <copy of October db>` then `eval` | 5 videos (4 real, 1 demo), 10–13 numbers checked per summary, all faithful (share 1.0) |
+| LLM summaries | same, with `LLM_PROVIDER` and a key | **not run**: no LLM key in this session. Token, cost and latency columns are filled per call when it runs |
+| 30-video gold set | `summary_gold.py build`, then my review | **not done**: needs 30 analysed videos (YouTube key) and my review |
+
+What the October sheet already shows: the rule summary's "next video" pick is weak on real comments. It picked "keep making more videos" for the Tableau tutorial and a date question for the music video. The gold set will measure that properly.
+
+## 7. Creator Assistant agent (R4)
+
+Command: `LLM_PROVIDER=none python scripts/eval_agent.py`, 25 scripted tasks in `evals/agent_tasks.yaml`, demo data, live fetches denied.
+
+| Planner | Success | Tool selection accuracy | Avg steps | Median time | Invalid citations |
+|---|---|---|---|---|---|
+| Rule plan (no LLM) | 22 / 25 (0.88) | 0.88 | 2.56 | 5.3 ms | 0 |
+| LLM planner | not run (no key) | | | | |
+
+The 3 misses are keyword routing mistakes: "Which topic are viewers *asking* me to cover next?" goes to the questions plan, "Which *of my videos* had the most *doubts*?" goes to questions instead of compare, and "Tell me something useful" falls through to the next-video plan. I left the rules alone rather than tune them to the eval. Traces for every run are in `data/traces/` (git-ignored); the scored rows are in [agent_eval_rules.json](docs/results/agent_eval_rules.json).
