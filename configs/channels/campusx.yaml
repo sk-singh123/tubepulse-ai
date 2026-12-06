@@ -1,0 +1,18 @@
+# Practice customer: CampusX, a Hinglish data-science channel. I have not spoken
+# to the creator; goals and limits are my assumptions, written up in docs/DISCOVERY.md.
+name: campusx
+label: CampusX
+source: youtube
+channel: "@campusx-official"
+last_n_videos: 5
+comments_per_video: 300   # 5 x 300 comments stays near 100 quota units a week
+languages: [Hinglish, English, Hindi]
+schedule: "Mondays 09:00 IST (GitHub Actions cron 41 3 * * 1)"
+exclude:
+  # Livestream chats and shorts get very different comments; keep them out of the weekly view.
+  title_keywords: ["live", "#shorts", "livestream"]
+  comment_patterns: ["(?i)subscribe to my", "(?i)whatsapp", "(?i)telegram", "(?i)crypto"]
+time_saved:
+  reading_words_per_minute: 200
+  seconds_to_note_each_comment: 4
+  minutes_to_read_report: 5

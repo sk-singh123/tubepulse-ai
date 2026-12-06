@@ -1,0 +1,46 @@
+name: Weekly channel report
+
+on:
+  schedule:
+    # Mondays 03:41 UTC = 09:11 IST, before the creator plans the week.
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      AUTHOR_SALT: ${{ secrets.AUTHOR_SALT }}
+      DATABASE_URL: sqlite:///data/weekly.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      # Last week's reports, so the Markdown can show week-over-week change.
+      - uses: actions/cache@v4
+        with:
+          path: reports
+          key: weekly-reports-${{ github.run_id }}
+          restore-keys: weekly-reports-
+      - name: Build a report for every configured channel
+        run: |
+          for config in configs/channels/*.yaml; do
+            if grep -q "^source: youtube" "$config" && [ -z "$YOUTUBE_API_KEY" ]; then
+              echo "Skipping $config: no YOUTUBE_API_KEY secret."
+              continue
+            fi
+            python scripts/weekly_report.py --config "$config" --out reports
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-reports
+          path: reports/
+          retention-days: 90

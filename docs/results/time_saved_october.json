@@ -1,0 +1,14 @@
+{
+  "comments": 1471,
+  "words": 16772,
+  "minutes_by_hand": 181.9,
+  "minutes_with_tool": 5.0,
+  "minutes_saved": 176.9,
+  "assumptions": {
+    "reading_words_per_minute": 200,
+    "seconds_to_note_each_comment": 4,
+    "minutes_to_read_report": 5
+  },
+  "analysis_seconds": 0.2,
+  "note": "October real comments; YouTube collection time not included (not measured this session)"
+}

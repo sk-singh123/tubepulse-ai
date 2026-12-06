@@ -1,0 +1,16 @@
+# Runs with no YouTube key: uses the bundled synthetic channel fixture.
+name: demo
+label: Synthetic demo channel
+source: demo
+channel: train-channel-0
+last_n_videos: 4
+comments_per_video: 300
+languages: [English, Hinglish, Hindi]
+schedule: "Mondays 09:00 IST (GitHub Actions cron 41 3 * * 1)"
+exclude:
+  title_keywords: []
+  comment_patterns: ["(?i)subscribe to my", "(?i)whatsapp"]
+time_saved:
+  reading_words_per_minute: 200
+  seconds_to_note_each_comment: 4
+  minutes_to_read_report: 5

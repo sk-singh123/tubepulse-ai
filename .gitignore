@@ -27,3 +27,4 @@ mlruns/
 *.safetensors
 *.log
 dist/
+reports/
