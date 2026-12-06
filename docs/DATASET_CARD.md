@@ -1,9 +1,15 @@
 # Dataset card
 
-Bundled data are invented synthetic fixtures: 24 interface examples and 288 baseline-training examples. They contain English, Hindi and Hinglish, and include emoji, requests, confusion, criticism and spam. They are not a representative sample and their labels are authored fixtures, not independent human research annotations.
+## Bundled (in the repo)
 
-The live source is YouTube Data API v3. No real comments or keys were supplied for this build. Planned initial domain: educational technology channels, including CampusX, Krish Naik, CodeWithHarry and freeCodeCamp. Channel handles should be verified before collection. Target 150–200 videos, roughly 50,000 comments and 5,000 reviewed labels; none of these targets is claimed achieved.
+`data/fixtures/` holds invented comments: 24 for the demo video and 288 for the demo channel and the training smoke test (4 channels, 32 videos). They include English, Hindi, Hinglish, emoji and spam. They were written from templates, so models score perfectly on them; use them to check that code runs, never to measure accuracy.
 
-Dataset versions are identified by SHA-256 in baseline reports. Store immutable input snapshots and split JSON manifests outside Git. Train/validation/test split is by video; recent videos and an optional entire channel are separate tests. Near-text deduplication is implemented, but semantic duplicate audits remain required. Temporal ordering uses comment timestamps as a proxy in the training script; replace with video publication dates for a formal video-temporal experiment.
+## Collected (not in the repo)
 
-Store only necessary fields, salted author IDs and anonymized examples. Comment text can itself contain personal data. Delete exports when no longer needed, honor removal requests, and refresh API-derived records according to applicable YouTube policies.
+1,549 public comments (261 replies) from 5 videos, collected 4–18 Oct 2026 through the YouTube Data API. They're stored locally in `data/` and git-ignored. Author names and profile links were dropped at collection; author IDs are salted SHA-256 hashes.
+
+## Planned labelling set
+
+About 500 comments from the 10 educational channels in `configs/labelling_channels.yaml`, one channel held out. Each row is reviewed by me in `data/labels/review.csv`, and only rows marked reviewed are used (`scripts/import_reviewed.py`). Splits are by video, so the same video never appears in training and testing. Every experiment report carries the dataset's SHA-256.
+
+Comment text can contain personal details. Contact details are redacted before any LLM call. Don't publish the raw files; purge them after 30 days (`scripts/purge_data.py`).

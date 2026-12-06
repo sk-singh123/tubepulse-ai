@@ -1,3 +1,5 @@
+> History from September–October 2026, kept for context. Current status and every current number are in [RESULTS.md](../RESULTS.md).
+
 # Development and acceptance status
 
 > Recovery note: see RECOVERY.md. Results below describe the original build. Deleted machine-generated report files and the environment must be regenerated; the restored source passed syntax checks and extension URL tests.

@@ -1,3 +1,5 @@
+> History from September–October 2026, kept for context. Current status and every current number are in [RESULTS.md](../RESULTS.md).
+
 # Recovery — 3 October 2026
 
 The ZIP, project files and local virtual environment had been deleted. Source files were reconstructed from this project's saved edit history. Synthetic fixtures were regenerated using the original fixture generator, with new generation timestamps. The original detailed documentation was recovered.

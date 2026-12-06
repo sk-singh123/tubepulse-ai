@@ -1,11 +1,36 @@
 # Architecture
 
-Streamlit and the Chrome popup send requests to one local FastAPI process. The API validates the source, limits submissions, deduplicates active jobs and returns a job ID. A bounded thread pool collects official API pages and stores privacy-filtered responses, normalized comments and checkpoints through SQLAlchemy. SQLite WAL is the local default; a PostgreSQL SQLAlchemy URL can be configured with its optional driver, but has not been exercised.
+```mermaid
+flowchart LR
+    subgraph Clients
+        D[Streamlit dashboard<br/>port 7860]
+        X[Chrome extension]
+        W[Weekly report<br/>GitHub Action]
+    end
+    subgraph API[FastAPI /v1]
+        G[guard: API key, per-IP limits, ID checks]
+        J[JobManager<br/>thread pool, 2 workers]
+        S[audience summary]
+        A[Creator Assistant]
+    end
+    D --> G
+    X --> G
+    G --> J
+    G --> S
+    G --> A
+    J -->|demo| F[(bundled fixtures)]
+    J -->|live| Y[YouTube Data API v3]
+    J --> P[dedup, rules, topics, ranking]
+    P --> DB[(SQLite: jobs, comments,<br/>results, cache)]
+    S -.optional.-> L[LLM: Groq / Gemini / Ollama]
+    A -.optional.-> L
+    W --> P
+```
 
-Each worker analyses early batches and publishes partial snapshots. The default singleton rule model needs no network model download. Optional local baseline/transformer adapters load trusted model files once at process startup. Topic grouping feeds normalized evidence-based ranking. Completed results are cached separately for demo and live requests. Clients poll job state and page comments; exports retrieve the entire saved analysis.
+A submission returns a job id at once. A thread runs collection and analysis, saving partial results as it goes; clients poll `/v1/jobs/{id}`. Repeating the same request returns the same job (a partial unique index allows one active job per request). Collected pages are saved, so a restarted job continues instead of starting over.
 
-The result model includes provenance, collection cap, partial state, model identity and limitations. Hashes remain internal; no author names or hashes appear in dashboard comments. SQL records are indexed by kind/source/update time. CORS allows only local dashboard origins; the extension uses its declared local host permission.
+Jobs live in their own table; comments, API cache, quota counts and results stay in the older generic `records` table. Schema changes are numbered SQL files in `src/migrations/`. Why a thread pool and SQLite rather than Celery and PostgreSQL: [ADR 0001](adr/0001-background-jobs-without-celery.md), [ADR 0002](adr/0002-sqlite-not-postgresql.md). Why one container: [ADR 0003](adr/0003-one-container-for-the-space.md).
 
-Limits: result JSON is stored as one record and is materialized for pagination; this is not a streaming 50k-comment implementation. Deduplication and job locks are per process. Redis production queue, shared locks, automatic retries after process crash and distributed workers are not implemented. Restart marks interrupted jobs explicitly and resubmission resumes saved pages. Do not increase Uvicorn worker count until an external queue is introduced.
+The LLM is optional everywhere. Without a key, the summary uses a template and the assistant follows a fixed plan. With a key, every number in an LLM answer is checked against the computed counts, and the assistant may only cite comment ids its tools returned.
 
-Official API references: https://developers.google.com/youtube/v3/docs/commentThreads/list and https://developers.google.com/youtube/v3/docs/comments/list. Thread responses can omit replies, so the collector requests replies separately.
+Limits: one uvicorn worker (the thread pool and lock are per process); results are stored as one JSON blob per analysis and paged in memory, which has been measured to 5,000 comments, not 50,000. YouTube references: [commentThreads.list](https://developers.google.com/youtube/v3/docs/commentThreads/list), [comments.list](https://developers.google.com/youtube/v3/docs/comments/list). Thread responses can omit replies, so replies are fetched separately.

@@ -1,24 +1,33 @@
-# Model card and experiment status
+# Model card
 
-Default deployment: unvalidated regex rules for sentiment and multilabel intent, heuristic language identification, extractive requested topics and lexical clustering. Confidence is absent rather than invented. Known weaknesses include negation, sarcasm, indirect requests, Hindi coverage, romanized spelling and context. Do not use for high-stakes individual decisions.
+## What runs today
 
-Baseline candidates: TF-IDF + logistic regression, linear SVM, multinomial naive Bayes. Selection is on validation macro F1 averaged across tasks. Synthetic smoke-test scores validate execution only.
+The deployed analyser is a set of regex rules (`src/inference.py`): sentiment (positive, negative, neutral, mixed), eight multi-label intents, a word-list language guess, and the words after "please make a video on…" as the requested topic. It has **no measured accuracy**. Nobody has checked its labels against human review. It returns no confidence rather than a made-up one.
 
-Transformer candidates:
+Known weak spots, seen in the October comments: sarcasm and negation, Hindi written in Latin script with unusual spellings, and requests phrased indirectly. On entertainment videos, the "requested topic" is mostly not a topic.
 
-| Model | Licence | Approximate scale | Role |
-|---|---|---|---|
-| distilbert/distilbert-base-multilingual-cased | Apache-2.0 | 134M parameters; six encoder layers | Smaller deployment candidate |
-| google-bert/bert-base-multilingual-cased | Apache-2.0 | 179M parameters; twelve encoder layers | Larger comparison candidate |
+## Candidates and how they will be compared
 
-Both cover Hindi and other languages; Hinglish quality must be measured rather than inferred from language coverage. Actual memory includes activations, optimizer states, tokens and batch size. No measured full-model latency or training VRAM comparison is available yet.
+| Model | Where it runs | Status |
+|---|---|---|
+| Rules (current default) | CPU | measured latency only |
+| TF-IDF char n-grams + logistic regression / linear SVM / naive Bayes | CPU | pipeline tested on synthetic data |
+| `distilbert/distilbert-base-multilingual-cased`, shared encoder with a 4-way sentiment head and 8 intent outputs | GPU to train, CPU to serve | code exists, not trained on real labels |
 
-The shared encoder uses attention-mask mean pooling, dropout, a four-class sentiment head and eight independent intent logits. Training uses class-aware losses, validation-tuned intent thresholds and early stopping. Single-task comparison trains sentiment only. Confidence is uncalibrated softmax and must be labelled accordingly. Temperature scaling, calibration curves, error slice reports, model drift detection and a final deployment-selection experiment remain outstanding.
+`scripts/run_experiment.py` scores all of them on the same splits: held-out videos (never seen in training) and one held-out channel. It reports macro-F1 for sentiment and intents with bootstrap 95% intervals, a confusion matrix, scores per language (Hinglish separately), and CPU time per comment. Runs are logged to MLflow, and fitted baselines are saved as `models/<name>-<first 8 chars of the dataset hash>.joblib`, so every artifact points back to its data. DistilBERT becomes the default only if it beats the best other model on held-out videos.
 
-The tiny random BERT unit test checks shapes and execution; it does not establish pretrained-model quality. Real fine-tuning requires reviewed labels. Never claim deep learning is better until unseen-channel and temporal results justify its additional cost.
+## Measured so far
 
-Official references:
-- https://huggingface.co/distilbert/distilbert-base-multilingual-cased
-- https://huggingface.co/google-bert/bert-base-multilingual-cased
-- https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-- https://docs.pytorch.org/get-started/previous-versions/
+| Model | CPU ms per comment, one at a time | CPU ms per comment, in a batch |
+|---|---|---|
+| Rules | 0.013 | 0.013 |
+| TF-IDF + logistic regression | 0.957 | 0.063 |
+| DistilBERT | not measured | not measured |
+
+Measured on 6 Dec 2026 on a 2-vCPU cloud machine with 63 synthetic comments ([experiment_synthetic_smoke.json](results/experiment_synthetic_smoke.json)). On those synthetic fixtures every model scores macro-F1 1.0. The fixtures were written from the same templates the rules match, so that score says nothing about real accuracy.
+
+## Limits that will still hold after training
+
+- Labels will come from one reviewer (me), with LLM suggestions shown during review. There is no second annotator, so there's no agreement score, and anchoring on the suggestion is a real risk. The import records how often I changed the suggestion.
+- About 500 comments from 10 educational channels. It won't say much about gaming, music or news channels.
+- Commenters are not the audience; a confident label doesn't mean the comment matters.
