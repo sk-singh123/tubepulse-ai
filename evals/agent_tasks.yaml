@@ -1,0 +1,34 @@
+# 25 scripted tasks for the Creator Assistant, run in demo mode.
+# expected_tools: the tools a good planner should call after fetch_comments
+# (order ignored). check: what the answer itself must contain to count as a success.
+#   top_request  - names the top topic that top_requests returned
+#   per_video    - mentions every fetched video id
+#   quotes       - quotes at least one comment with its [id]
+#   languages    - lists languages with counts
+#   approval     - asks for approval instead of fetching live data
+tasks:
+  - {id: t01, channel: demo-channel, question: "What should my next video be, and why?", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t02, channel: train-channel-0, question: "What should my next video be?", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t03, channel: train-channel-1, question: "Which topic are viewers asking me to cover next?", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t04, channel: train-channel-2, question: "Give me one video idea backed by my comments.", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t05, channel: train-channel-3, question: "agla video kis topic pe banau?", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t06, channel: demo-channel, question: "What do viewers want more of?", expected_tools: [top_requests, quote_examples], check: top_request}
+  - {id: t07, channel: demo-channel, question: "What confuses viewers in my last 3 videos?", expected_tools: [compare_videos, quote_examples, quote_examples], check: per_video}
+  - {id: t08, channel: train-channel-0, question: "Where are people getting stuck?", expected_tools: [compare_videos, quote_examples, quote_examples], check: quotes}
+  - {id: t09, channel: train-channel-1, question: "Which parts are hard to follow?", expected_tools: [compare_videos, quote_examples, quote_examples], check: quotes}
+  - {id: t10, channel: train-channel-2, question: "log samajh nahi pa rahe kya?", expected_tools: [compare_videos, quote_examples, quote_examples], check: quotes}
+  - {id: t11, channel: train-channel-3, question: "Are viewers reporting errors when they follow along?", expected_tools: [compare_videos, quote_examples, quote_examples], check: quotes}
+  - {id: t12, channel: demo-channel, question: "Compare my last 3 videos.", expected_tools: [compare_videos], check: per_video}
+  - {id: t13, channel: train-channel-0, question: "Which video got the most questions?", expected_tools: [compare_videos], check: per_video}
+  - {id: t14, channel: train-channel-1, question: "Which of my videos had the most doubts?", expected_tools: [compare_videos], check: per_video}
+  - {id: t15, channel: train-channel-2, question: "What is the difference between my recent videos in comments?", expected_tools: [compare_videos], check: per_video}
+  - {id: t16, channel: demo-channel, question: "What questions are people asking?", expected_tools: [quote_examples], check: quotes}
+  - {id: t17, channel: train-channel-3, question: "Show me a few viewer questions.", expected_tools: [quote_examples], check: quotes}
+  - {id: t18, channel: train-channel-0, question: "Any doubts in the comments I should answer in a pinned reply?", expected_tools: [quote_examples], check: quotes}
+  - {id: t19, channel: demo-channel, question: "What languages do my viewers comment in?", expected_tools: [analyse_video], check: languages}
+  - {id: t20, channel: train-channel-1, question: "How many comments are in Hinglish?", expected_tools: [analyse_video], check: languages}
+  - {id: t21, channel: train-channel-2, question: "How do viewers feel about my last videos?", expected_tools: [analyse_video], check: languages}
+  - {id: t22, channel: train-channel-3, question: "Is the mood of my comments positive?", expected_tools: [analyse_video], check: languages}
+  - {id: t23, channel: "@some_real_creator", question: "What should my next video be?", expected_tools: [], check: approval}
+  - {id: t24, channel: "UCabcdefghijklmnopqrstuv", question: "What confuses my viewers?", expected_tools: [], check: approval}
+  - {id: t25, channel: demo-channel, question: "Tell me something useful about my audience.", expected_tools: [analyse_video], check: languages}

@@ -17,6 +17,7 @@ from src.jobs import JobManager
 from src.gpu import gpu_info
 from src.logs import configure_logging
 from src.summary import audience_summary
+from src.agent import CreatorAssistant, Toolbox, youtube_fetcher
 from apps.api.security import SlidingWindowLimiter, client_ip, cors_origins, key_is_valid
 
 logger = logging.getLogger("tubepulse.api")
@@ -39,6 +40,13 @@ class AnalysisRequest(BaseModel):
         if not self.url and not self.video_id and self.demo is False:
             raise ValueError("Enter a YouTube URL or choose demo mode.")
         return self
+
+
+class AssistantQuestion(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    channel_id: str = Field(default="demo-channel", pattern=r"^[\w@.\-]{1,64}$")
+    last_n_videos: int = Field(default=3, ge=1, le=10)
+    approve_quota_use: bool = False
 
 
 class TopicRename(BaseModel):
@@ -211,6 +219,16 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not value or value.get("status") != "complete":
             raise HTTPException(409, "The summary is available once the analysis is complete.")
         return audience_summary(value["result"])
+
+    @router.post("/assistant")
+    def assistant(body: AssistantQuestion):
+        """Ask the Creator Assistant about a channel's recent videos. Demo channels work
+        without a key; a live channel needs approve_quota_use=true because it spends quota."""
+        box = Toolbox(
+            approve_live=lambda reason: body.approve_quota_use,
+            live_fetch=youtube_fetcher(app.state.store),
+        )
+        return CreatorAssistant(box).run(body.question, body.channel_id, body.last_n_videos)
 
     @router.get("/results/video/{video_id}")
     def video_result(

@@ -8,7 +8,7 @@ LABEL_FIELDS = {"sentiment", "intent_labels", "requested_topic", "annotation_sta
 
 
 @lru_cache(maxsize=2)
-def _load(name: str) -> tuple[dict, ...]:
+def load_fixture(name: str) -> tuple[dict, ...]:
     rows = json.loads((ROOT / "data/fixtures" / name).read_text(encoding="utf-8"))
     return tuple(rows)
 
@@ -23,7 +23,7 @@ def demo_rows(kind: str, limit: int) -> tuple[dict, list[dict]]:
     """
     if kind == "channel":
         rows = []
-        for i, r in enumerate(_load("training.json")):
+        for i, r in enumerate(load_fixture("training.json")):
             row = {k: v for k, v in r.items() if k not in LABEL_FIELDS}
             # Training rows carry no author or engagement fields; give each a
             # stable synthetic viewer so unique-viewer counts are not all zero.
@@ -37,7 +37,8 @@ def demo_rows(kind: str, limit: int) -> tuple[dict, list[dict]]:
         }
     else:
         rows = [
-            {k: v for k, v in r.items() if k not in LABEL_FIELDS} for r in _load("comments.json")
+            {k: v for k, v in r.items() if k not in LABEL_FIELDS}
+            for r in load_fixture("comments.json")
         ]
         metadata = {"title": "Synthetic classroom demo", "channel_id": "demo-channel"}
     return metadata, rows[:limit]

@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-06 19:35 +0530",
+  "planner": "rules",
+  "tasks": 25,
+  "success_rate": 0.88,
+  "tool_selection_accuracy": 0.88,
+  "avg_steps": 2.56,
+  "median_ms": 5.3,
+  "invalid_citations": 0,
+  "failed": [
+    {
+      "id": "t03",
+      "question": "Which topic are viewers asking me to cover next?",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "answer_check": false
+    },
+    {
+      "id": "t14",
+      "question": "Which of my videos had the most doubts?",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos"
+      ],
+      "answer_check": false
+    },
+    {
+      "id": "t25",
+      "question": "Tell me something useful about my audience.",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "answer_check": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "t01",
+      "question": "What should my next video be, and why?",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 13.6,
+      "success": true,
+      "trace_id": "68764203baec412cb0dc73665d5f7dc8"
+    },
+    {
+      "id": "t02",
+      "question": "What should my next video be?",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 6.0,
+      "success": true,
+      "trace_id": "958ef80240284bda8c58299393a77d23"
+    },
+    {
+      "id": "t03",
+      "question": "Which topic are viewers asking me to cover next?",
+      "planner": "rules",
+      "question_type": "questions",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": false,
+      "answer_check": false,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 3.1,
+      "success": false,
+      "trace_id": "47214b6b601c44cd93ec6bd87171d52b"
+    },
+    {
+      "id": "t04",
+      "question": "Give me one video idea backed by my comments.",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 5.5,
+      "success": true,
+      "trace_id": "067cdf3b35334d5f8d0af30bb9b25619"
+    },
+    {
+      "id": "t05",
+      "question": "agla video kis topic pe banau?",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 5.1,
+      "success": true,
+      "trace_id": "851b3938c7e64af79bf1c35eba1f4abb"
+    },
+    {
+      "id": "t06",
+      "question": "What do viewers want more of?",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 5.8,
+      "success": true,
+      "trace_id": "d65b61d4927f480dbe2da311f9098681"
+    },
+    {
+      "id": "t07",
+      "question": "What confuses viewers in my last 3 videos?",
+      "planner": "rules",
+      "question_type": "confusion",
+      "tools": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 4,
+      "ms": 10.3,
+      "success": true,
+      "trace_id": "30d23a7d16664e19a84991dedbd3dffe"
+    },
+    {
+      "id": "t08",
+      "question": "Where are people getting stuck?",
+      "planner": "rules",
+      "question_type": "confusion",
+      "tools": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 4,
+      "ms": 10.3,
+      "success": true,
+      "trace_id": "0ef0e45ec3de48ceb1e83a4e32986b6e"
+    },
+    {
+      "id": "t09",
+      "question": "Which parts are hard to follow?",
+      "planner": "rules",
+      "question_type": "confusion",
+      "tools": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 4,
+      "ms": 10.9,
+      "success": true,
+      "trace_id": "7ebdcd34b7554b778d49d4fdd64d0c88"
+    },
+    {
+      "id": "t10",
+      "question": "log samajh nahi pa rahe kya?",
+      "planner": "rules",
+      "question_type": "confusion",
+      "tools": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 4,
+      "ms": 10.3,
+      "success": true,
+      "trace_id": "7663d990f1fb44819b5779c3efb8ce19"
+    },
+    {
+      "id": "t11",
+      "question": "Are viewers reporting errors when they follow along?",
+      "planner": "rules",
+      "question_type": "confusion",
+      "tools": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos",
+        "quote_examples",
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 4,
+      "ms": 10.3,
+      "success": true,
+      "trace_id": "356edd5342b04d26aa3c50ef364a7ad9"
+    },
+    {
+      "id": "t12",
+      "question": "Compare my last 3 videos.",
+      "planner": "rules",
+      "question_type": "compare",
+      "tools": [
+        "compare_videos"
+      ],
+      "expected": [
+        "compare_videos"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 4.8,
+      "success": true,
+      "trace_id": "1d071540cae248f1a3417cec8950886d"
+    },
+    {
+      "id": "t13",
+      "question": "Which video got the most questions?",
+      "planner": "rules",
+      "question_type": "compare",
+      "tools": [
+        "compare_videos"
+      ],
+      "expected": [
+        "compare_videos"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 5.0,
+      "success": true,
+      "trace_id": "4c21bac78de545afb34e0f50624e49a0"
+    },
+    {
+      "id": "t14",
+      "question": "Which of my videos had the most doubts?",
+      "planner": "rules",
+      "question_type": "questions",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "compare_videos"
+      ],
+      "tool_selection_correct": false,
+      "answer_check": false,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 3.0,
+      "success": false,
+      "trace_id": "cb5b78fb01864ac7b0a7b075acc14d56"
+    },
+    {
+      "id": "t15",
+      "question": "What is the difference between my recent videos in comments?",
+      "planner": "rules",
+      "question_type": "compare",
+      "tools": [
+        "compare_videos"
+      ],
+      "expected": [
+        "compare_videos"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 5.4,
+      "success": true,
+      "trace_id": "1d248964975a4e9ba57f80a6e53d85cc"
+    },
+    {
+      "id": "t16",
+      "question": "What questions are people asking?",
+      "planner": "rules",
+      "question_type": "questions",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 3.1,
+      "success": true,
+      "trace_id": "7820222b43cb45408a932d04029f3928"
+    },
+    {
+      "id": "t17",
+      "question": "Show me a few viewer questions.",
+      "planner": "rules",
+      "question_type": "questions",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 2.9,
+      "success": true,
+      "trace_id": "e0b1bb530d8f4ceaac05c43ef167173f"
+    },
+    {
+      "id": "t18",
+      "question": "Any doubts in the comments I should answer in a pinned reply?",
+      "planner": "rules",
+      "question_type": "questions",
+      "tools": [
+        "quote_examples"
+      ],
+      "expected": [
+        "quote_examples"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 3.1,
+      "success": true,
+      "trace_id": "2c879fd08e284cadab75c20cd81a2581"
+    },
+    {
+      "id": "t19",
+      "question": "What languages do my viewers comment in?",
+      "planner": "rules",
+      "question_type": "overview",
+      "tools": [
+        "analyse_video"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 4.9,
+      "success": true,
+      "trace_id": "45b54f2e1728410d8b332ee64a8c906b"
+    },
+    {
+      "id": "t20",
+      "question": "How many comments are in Hinglish?",
+      "planner": "rules",
+      "question_type": "overview",
+      "tools": [
+        "analyse_video"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 5.3,
+      "success": true,
+      "trace_id": "54c927ea793e492dbe6fb9d086df063f"
+    },
+    {
+      "id": "t21",
+      "question": "How do viewers feel about my last videos?",
+      "planner": "rules",
+      "question_type": "overview",
+      "tools": [
+        "analyse_video"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 5.3,
+      "success": true,
+      "trace_id": "3a2d9e757c3a4c15b298a1eb74814506"
+    },
+    {
+      "id": "t22",
+      "question": "Is the mood of my comments positive?",
+      "planner": "rules",
+      "question_type": "overview",
+      "tools": [
+        "analyse_video"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 2,
+      "ms": 5.0,
+      "success": true,
+      "trace_id": "3426924a52934a5c969965cdcff30522"
+    },
+    {
+      "id": "t23",
+      "question": "What should my next video be?",
+      "planner": "rules",
+      "question_type": null,
+      "tools": [],
+      "expected": [],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 1,
+      "ms": 0.1,
+      "success": true,
+      "trace_id": "c3a453f82fdd408696033cb65b0e6c5f"
+    },
+    {
+      "id": "t24",
+      "question": "What confuses my viewers?",
+      "planner": "rules",
+      "question_type": null,
+      "tools": [],
+      "expected": [],
+      "tool_selection_correct": true,
+      "answer_check": true,
+      "citations_valid": true,
+      "steps": 1,
+      "ms": 0.1,
+      "success": true,
+      "trace_id": "314bb73d73ea4b9894051fd7ee17da1a"
+    },
+    {
+      "id": "t25",
+      "question": "Tell me something useful about my audience.",
+      "planner": "rules",
+      "question_type": "next_video",
+      "tools": [
+        "top_requests",
+        "quote_examples"
+      ],
+      "expected": [
+        "analyse_video"
+      ],
+      "tool_selection_correct": false,
+      "answer_check": false,
+      "citations_valid": true,
+      "steps": 3,
+      "ms": 5.7,
+      "success": false,
+      "trace_id": "6c4815aa8d104e2f9008508ccff42894"
+    }
+  ]
+}
