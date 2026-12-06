@@ -120,3 +120,35 @@ Command: `LLM_PROVIDER=none python scripts/eval_agent.py`, 25 scripted tasks in 
 | LLM planner | not run (no key) | | | | |
 
 The 3 misses are keyword routing mistakes: "Which topic are viewers *asking* me to cover next?" goes to the questions plan, "Which *of my videos* had the most *doubts*?" goes to questions instead of compare, and "Tell me something useful" falls through to the next-video plan. I left the rules alone rather than tune them to the eval. Traces for every run are in `data/traces/` (git-ignored); the scored rows are in [agent_eval_rules.json](docs/results/agent_eval_rules.json).
+
+## 8. Customer setup (R5)
+
+| What | Command | Result |
+|---|---|---|
+| Weekly report, demo channel | `python scripts/weekly_report.py --config configs/channels/demo.yaml` | 32 comments from 4 videos, 4 removed by the spam patterns, Markdown + 2 CSVs, week-over-week change shown; 0.01 s |
+| Weekly report, CampusX | same with `configs/channels/campusx.yaml` | **not run**: needs a YouTube key |
+| Onboarding, fresh machine path | new venv, `pip install -r requirements.lock`, first demo report | 24 s total (19 s install, 5 s report) on this cloud machine; a home connection will be slower |
+| Time saved, October volume | `minutes_saved()` on the 1,480 real comments | about 182 min by hand vs 5 min with the report, **about 177 min a week**. Assumes 200 words/min reading, 4 s to note each comment, 5 min to read the report. Collection time not included. It's an estimate, not a timed study |
+| Time saved, tiny channel | demo report | −1.8 min: at 32 comments, reading them yourself is quicker |
+
+## 9. Statistics on the October comments (R6)
+
+Command: `python scripts/quant_report.py` ([stats_october.json](docs/results/stats_october.json)). Labels are the rule analyser's, so these describe what the rules matched. This is descriptive statistics, not trading.
+
+| Share (all 1,480 comments) | Value | 95% Wilson interval |
+|---|---|---|
+| Questions | 11.4% | 9.9–13.1% |
+| Next-video requests | 2.7% | 2.0–3.7% |
+| Hinglish | 7.9% | 6.6–9.4% |
+
+Chi-square tests across the 4 videos with 50+ comments, Holm-adjusted for the 3 tests:
+
+| Share | χ² (3 dof) | Holm p | Cramér's V | Note |
+|---|---|---|---|---|
+| Questions | 38.9 | 3.7e-8 | 0.16 | the AI engineering tutorial: 18 of 55 comments are questions |
+| Next-video requests | 27.0 | 6.0e-6 | 0.14 | smallest expected count 1.5, so the chi-square approximation is shaky here |
+| Hinglish | 77.0 | 4.1e-16 | 0.23 | the Tableau tutorial has 0 Hinglish comments; the film trailer has 71 |
+
+**Ranking stability.** On the Tableau video (487 comments), 200 bootstrap resamples: on average 19% of the original top-10 ideas stay in the top 10 (95% interval 0–40%). The ranking past the first one or two ideas is not stable, so the weekly report shows the top 5 with example comments rather than a long ranked list. Resampling duplicates some comments, which can itself shuffle the clustering, so treat this as a rough check.
+
+**Trend.** Kendall's τ of the weekly share against week number, weeks with at least 5 comments. Tableau video, 34 weeks: request share falls (τ = −0.37, p = 0.008); positive-sentiment share shows no trend (τ = 0.07, p = 0.60). The other videos had too few usable weeks (1, 3 and 15 weeks; the 15-week one shows no trend).
