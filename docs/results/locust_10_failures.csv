@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+GET,/v1/results/video,HTTPError('404 Client Error: Not Found for url: /v1/results/video'),1
