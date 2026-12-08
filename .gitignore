@@ -28,3 +28,8 @@ mlruns/
 *.log
 dist/
 reports/
+
+# personal notes, not for the public repo
+RESUME_BULLETS.md
+docs/INTERVIEW_NOTES.md
+docs/ROLE_EVIDENCE.md
